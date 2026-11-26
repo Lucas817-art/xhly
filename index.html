@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星星之火，可以燎原 · 多语言图文解析（中英法）</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital@0;1&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1ea; --sheet:#fffdf8; --ink:#2c2a27; --ink-soft:#555; --ink-faint:#7a6e5d;
+  --line:#dcd5c5; --seal:#a2402f; --teal:#2f4f5a; --gold:#b8860b;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --en-font:"Playfair Display","Times New Roman",serif;
+  --fr-font:"Lora","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+
+/* ---------- 顶部语言栏 ---------- */
+.toolbar{position:sticky;top:0;z-index:1000;background:rgba(44,42,39,.95);backdrop-filter:blur(8px);padding:12px 20px;display:flex;justify-content:center;align-items:center;gap:15px;box-shadow:0 4px 12px rgba(0,0,0,.15);flex-wrap:wrap}
+.toolbar span{color:#f4f1ea;font-size:14px;letter-spacing:1px}
+.btn-group{display:flex;gap:8px;background:rgba(255,255,255,.1);padding:4px;border-radius:30px;flex-wrap:wrap}
+.btn{border:none;background:transparent;color:#ccc;padding:6px 16px;border-radius:20px;cursor:pointer;font-size:13px;line-height:1;transition:all .3s ease;display:flex;align-items:center;justify-content:center}
+.btn:hover{color:#fff;background:rgba(255,255,255,.1)}
+.btn.active{background:var(--seal);color:#fff;box-shadow:0 2px 8px rgba(162,64,47,.4)}
+
+/* ---------- 布局 ---------- */
+.sheet{max-width:1080px;margin:0 auto;background:var(--sheet);border-left:1px solid var(--line);border-right:1px solid var(--line);padding-bottom:50px}
+.head{padding:56px 56px 28px;border-bottom:1px solid var(--line);text-align:center}
+.head .kicker{font-size:13px;letter-spacing:.18em;color:var(--ink-faint)}
+.head h1{font-family:var(--serif);font-weight:900;font-size:3em;letter-spacing:.1em;margin:10px 0 4px}
+.head .by{font-family:var(--serif);font-size:1.1em;color:var(--ink-soft);letter-spacing:.06em}
+.head .multilang{margin-top:10px;font-size:14px;color:var(--ink-faint)}
+.head .lede{margin:22px auto 0;max-width:44em;font-size:15px;color:var(--ink-soft);border-left:3px solid var(--seal);padding-left:16px;text-align:left}
+
+/* ---------- 章节 ---------- */
+.sec{padding:40px 56px 20px;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:20px;flex-wrap:wrap}
+.sec-no{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--sheet);background:var(--ink);padding:2px 9px;letter-spacing:.1em}
+.sec-head h2{font-family:var(--serif);font-size:1.8em;font-weight:700;margin:0;letter-spacing:.08em}
+.sec-note{font-size:14.5px;color:var(--ink-soft);margin-bottom:20px}
+
+/* ---------- 全文与矢量图 ---------- */
+.fulltext{margin-top:10px}
+.fulltext p{text-indent:2em;font-size:15px;line-height:2;color:var(--ink-soft);margin:14px 0}
+.fulltext .quote{background:var(--paper);border-left:3px solid var(--line);padding:10px 16px;margin:14px 0;text-indent:2em}
+.fulltext .notes{margin-top:24px;border-top:1px dashed var(--line);padding-top:16px}
+.fulltext .notes p{text-indent:0;font-size:13px;line-height:1.8;margin:8px 0;color:var(--ink-faint)}
+.fulltext .b-en{font-family:var(--en-font);font-size:13.5px;color:#5a6673;line-height:1.75;text-indent:2em;margin:10px 0}
+.fulltext .b-fr{font-family:var(--fr-font);font-size:13.5px;color:#6b5b55;line-height:1.75;text-indent:2em;margin:10px 0}
+.fulltext .quote.b-en,.fulltext .quote.b-fr{font-size:13px}
+.scene-svg{display:block;width:100%;height:auto;background:#eceae1;border:1px solid var(--line);border-radius:10px;margin:18px 0 6px}
+.fig-cap{font-size:12.5px;color:var(--ink-faint);text-align:center;margin:0 0 10px}
+
+/* ---------- 语言块 ---------- */
+.b-zh{display:block}.b-en{display:block}.b-fr{display:block}
+body.mode-cn .b-en,body.mode-cn .b-fr{display:none}
+body.mode-zh-en .b-fr{display:none}
+body.mode-zh-fr .b-en{display:none}
+
+.src-cn{font-family:var(--serif);font-size:1.35em;font-weight:600;line-height:1.9;margin:0;color:var(--ink)}
+.tr-cn{margin:8px 0 14px;font-size:14.5px;color:var(--ink-soft)}
+.tr-en{margin:8px 0;font-family:var(--en-font);font-size:.95em;color:#5a6673;line-height:1.6}
+.tr-fr{margin:8px 0;font-family:var(--fr-font);font-size:.95em;color:#6b5b55;line-height:1.6}
+.lang-tag{display:inline-block;font-size:11px;background:#e6eae8;color:#7a6e5d;padding:2px 6px;border-radius:4px;margin-right:6px;font-family:var(--sans);font-style:normal;font-weight:bold;vertical-align:middle}
+
+.entry{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px 16px;align-items:start;padding:24px 0;border-bottom:1px dotted var(--line)}
+.entry:last-child{border-bottom:0}
+.no{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--seal);border:1px solid var(--seal);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- 背景时间线 / 形势卡片 ---------- */
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{padding:14px 0 14px 22px;border-left:2px solid var(--line);margin-left:8px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--seal)}
+.timeline .t-zh{font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:10px}
+.card{border:1px solid var(--line);background:#fbf9f3;border-radius:10px;padding:20px 22px}
+.card h3{margin:0 0 8px;font-family:var(--serif);font-size:1.2em;border-left:4px solid var(--seal);padding-left:10px}
+.card p{margin:6px 0;font-size:14.5px}
+.minor{margin-top:22px;background:var(--paper);border-left:4px solid var(--teal);padding:16px 20px;border-radius:4px}
+.minor h3{margin:0 0 10px;font-size:1.05em;color:var(--teal)}
+
+/* ---------- 两栏分析 ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duo .col{border:1px solid var(--line);border-radius:10px;padding:22px}
+.duo .col.vision{background:#f3f6f4;border-color:#c4d4cc}
+.duo .col.optim{background:#faf4f1;border-color:#e2c5bd}
+.duo h3{margin-top:0;font-family:var(--serif)}
+.duo ul{margin:0;padding-left:18px}
+.duo li{margin:10px 0;font-size:14.5px}
+
+/* ---------- 借鉴清单 ---------- */
+.lessons{counter-reset:ls;list-style:none;margin:0;padding:0}
+.lessons li{counter-increment:ls;padding:14px 0 14px 56px;position:relative;border-bottom:1px dotted var(--line)}
+.lessons li::before{content:counter(ls);position:absolute;left:0;top:14px;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700}
+.lessons li:last-child{border-bottom:0}
+
+/* ---------- 游戏区 ---------- */
+.game-section{background-color:#2c2a27;color:#e8e6df;border-radius:10px;padding:40px;margin:50px 56px 0;box-shadow:0 8px 24px rgba(0,0,0,.2);font-family:var(--serif);position:relative}
+.game-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #555;padding-bottom:15px;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.game-title-box h2{margin:0;color:#d4af37;font-size:1.6em;letter-spacing:2px}
+.game-title-en{font-family:var(--en-font);color:#a8b0ac;font-size:.9em;margin-top:5px;font-style:italic}
+.game-lang-switch{display:flex;gap:8px}
+.game-lang-btn{background:transparent;color:#aaa;border:1px solid #666;padding:4px 12px;border-radius:4px;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.game-lang-btn.active{background:#d4af37;color:#222;border-color:#d4af37}
+.game-text{font-size:1.1em;line-height:1.9;min-height:90px;margin-bottom:26px;white-space:pre-line}
+.game-text .en-text{font-family:var(--en-font);color:#b0b8b4;font-size:.9em;margin-top:10px}
+.game-options{display:flex;flex-direction:column;gap:15px}
+.game-opt-btn{background:rgba(255,255,255,.05);color:#e8e6df;border:1px solid #555;padding:15px 20px;text-align:left;border-radius:6px;cursor:pointer;font-family:var(--sans);font-size:1em;transition:all .2s;display:flex;flex-direction:column}
+.game-opt-btn:hover{background:rgba(212,175,55,.15);border-color:#d4af37}
+.game-opt-btn .opt-en{font-family:var(--en-font);color:#999;font-size:.85em;margin-top:5px}
+.game-restart{margin-top:25px;text-align:center}
+.game-restart button{background:transparent;color:#d4af37;border:1px solid #d4af37;padding:8px 20px;border-radius:20px;cursor:pointer;font-family:var(--sans)}
+.game-restart button:hover{background:#d4af37;color:#222}
+.game-tip{margin-top:30px;padding:15px;background:rgba(255,255,255,.05);border-left:3px solid #d4af37;border-radius:4px;font-size:.9em;color:#b0b8b4}
+
+/* 判断题 */
+.quiz-progress{font-family:var(--sans);font-size:.85em;color:#aaa;margin-bottom:14px}
+.quiz-card{background:rgba(255,255,255,.05);border:1px solid #555;border-radius:8px;padding:22px;margin-bottom:18px}
+.quiz-q{font-size:1.1em;line-height:1.8;margin-bottom:16px}
+.quiz-q .en-q{font-family:var(--en-font);color:#b0b8b4;font-size:.88em;margin-top:8px}
+.quiz-actions{display:flex;gap:12px;flex-wrap:wrap}
+.quiz-actions button{flex:1;min-width:140px;background:rgba(255,255,255,.05);border:1px solid #666;color:#e8e6df;padding:12px 16px;border-radius:6px;cursor:pointer;font-family:var(--sans)}
+.quiz-actions button:hover{border-color:#d4af37;background:rgba(212,175,55,.12)}
+.quiz-feedback{margin-top:14px;font-size:.92em;line-height:1.7;padding:12px 14px;border-radius:6px;display:none}
+.quiz-feedback.ok{background:rgba(76,140,90,.18);border-left:3px solid #6fb87d}
+.quiz-feedback.no{background:rgba(162,64,47,.18);border-left:3px solid #d47a68}
+.quiz-score{font-family:var(--sans);color:#d4af37;margin-top:10px}
+
+/* ---------- 底部 ---------- */
+.foot{margin:40px 56px 0;text-align:center;font-size:13px;color:var(--ink-faint)}
+.foot p{margin:6px 0}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:768px){
+  .head,.sec,.game-section,.foot,.reward{padding-left:20px;padding-right:20px;margin-left:10px;margin-right:10px}
+  .reward{margin-top:34px;padding:26px 18px 20px}
+  .head h1{font-size:2.1em}
+  .entry{grid-template-columns:36px minmax(0,1fr);gap:8px}
+  .cards,.duo{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;padding:10px;gap:8px}
+  .game-header{flex-direction:column;align-items:flex-start;gap:15px}
+}
+
+/* ---------- 赞赏码 ---------- */
+.reward{margin:50px 56px 0;padding:34px 30px 26px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;text-align:center;box-shadow:0 14px 36px rgba(44,42,39,.08)}
+.reward h2{font-family:var(--serif);font-size:1.35em;letter-spacing:.14em;margin:0 0 6px}
+.reward .sub{font-size:12.5px;letter-spacing:.08em;color:var(--ink-faint);margin:0 0 20px}
+.reward .code{width:min(280px,70vw);margin:0 auto;line-height:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.reward .reward-svg{display:block;width:100%;height:auto}
+.reward .how{margin:18px 0 0;font-size:14px;color:var(--ink-soft)}
+.reward .how b{color:var(--seal);font-weight:600}
+.reward .note{margin:8px 0 0;font-size:11.5px;line-height:1.7;color:var(--ink-faint)}
+@media print{.reward{box-shadow:none}}
+</style>
+</head>
+<body class="mode-all">
+
+<!-- ===== 顶部语言控制栏 ===== -->
+<div class="toolbar">
+  <span>🌐 语言 / Language：</span>
+  <div class="btn-group">
+    <button class="btn" id="btn-cn" onclick="setMode('cn')">纯中文</button>
+    <button class="btn" id="btn-zh-en" onclick="setMode('zh-en')">中英</button>
+    <button class="btn" id="btn-zh-fr" onclick="setMode('zh-fr')">中法</button>
+    <button class="btn active" id="btn-all" onclick="setMode('all')">中英法</button>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <!-- ===== 头部 ===== -->
+  <header class="head">
+    <div class="kicker">1930 · 福建上杭古田 · 革命道路文献导读</div>
+    <h1>星星之火，可以燎原</h1>
+    <div class="by">毛泽东 · 一九三〇年一月五日</div>
+    <div class="multilang b-en">A Single Spark Can Start a Prairie Fire · Mao Zedong, 5 January 1930</div>
+    <div class="multilang b-fr">Une étincelle peut embraser la prairie · Mao Zedong, 5 janvier 1930</div>
+        <div class="lede">
+      <span class="b-zh">本文以一封复信为线索，回顾它写作时的国内处境与国际格局，辨析其中哪些判断属于基于矛盾分析的远见，哪些属于鼓舞人心的革命乐观主义，并尝试提炼今天面对逆境时可借鉴的思路。</span>
+      <span class="b-en">Through the lens of this reply letter, this page reviews its domestic setting and the world order of the time, distinguishes structural foresight from revolutionary optimism, and draws lessons for facing adversity today.</span>
+      <span class="b-fr">À partir de cette lettre de réponse, cette page replace son contexte national et l'ordre mondial de l'époque, distingue la vision fondée sur l'analyse des contradictions de l'optimisme révolutionnaire, et en tire des leçons pour l'adversité d'aujourd'hui.</span>
+          </div>
+
+    <!-- 星火意象 SVG -->
+    <svg viewBox="0 0 900 220" class="scene" style="margin-top:26px;background:#eceae1;border:1px solid var(--line);border-radius:10px" role="img" aria-label="星火意象">
+      <rect x="0" y="0" width="900" height="220" fill="#eceae1"/>
+      <circle cx="720" cy="70" r="34" fill="#a2402f" opacity=".8"/>
+      <path d="M0 170 Q225 140 450 165 T900 160 V220 H0 Z" fill="#b1beb6"/>
+      <path d="M0 185 Q300 165 600 185 T900 180 V220 H0 Z" fill="#93a79c"/>
+      <g stroke="#7d8a84" stroke-width="1.4" fill="none">
+        <path d="M120 175 l-6 -18 M120 175 l4 -16 M120 175 l10 -12"/>
+        <path d="M260 180 l-6 -18 M260 180 l4 -16 M260 180 l10 -12"/>
+        <path d="M640 178 l-6 -18 M640 178 l4 -16 M640 178 l10 -12"/>
+      </g>
+      <!-- 火焰 -->
+      <g transform="translate(430,120)">
+        <path d="M0 30 C-22 18 -18 -4 0 -26 C4 -12 16 -10 14 4 C20 0 22 10 14 20 C10 26 4 30 0 30 Z" fill="#a2402f"/>
+        <path d="M0 26 C-10 18 -8 6 2 -6 C6 2 10 6 8 14 C10 12 12 16 8 22 C6 25 3 26 0 26 Z" fill="#d47a2f"/>
+      </g>
+      <text x="450" y="208" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="15" fill="#6d7a74">燎原之势，起于一点星火</text>
+    </svg>
+  </header>
+
+  <!-- ===== 一、文章简介 ===== -->
+  <section class="sec" id="intro">
+    <div class="sec-head"><span class="sec-no">壹</span><h2>文章简介</h2></div>
+    <div class="entry">
+      <div class="no">1</div>
+      <div>
+        <p class="b-zh tr-cn">1930年1月5日，毛泽东在福建上杭古田镇赖坊村写下一封长信，答复时任红四军第一纵队司令员林彪新年贺信中流露的悲观情绪。信的原题为《时局估量和红军行动问题》，1948年公开发表时改题为《星星之火，可以燎原》，后收入《毛泽东选集》第一卷。</p>
+        <p class="b-en tr-en"><span class="lang-tag">EN</span>On 5 January 1930, in Laifang Village, Gutian, Shanghang, Fujian, Mao Zedong wrote a long reply to a New Year letter from Lin Biao, then commander of the 1st Column of the 4th Red Army, which had expressed pessimism. Originally titled An Estimate of the Current Situation and the Action of the Red Army, it was renamed A Single Spark Can Start a Prairie Fire when published in 1948, and later included in Selected Works of Mao Zedong, Vol. I.</p>
+        <p class="b-fr tr-fr"><span class="lang-tag">FR</span>Le 5 janvier 1930, au village de Laifang (Gutian, Shanghang, Fujian), Mao Zedong écrivit une longue lettre en réponse au message du Nouvel An de Lin Biao, commandant de la 1re colonne de la IVe Armée rouge, qui y exprimait un pessimisme. Intitulée d'abord Estimation de la situation actuelle et action de l'Armée rouge, elle prit le titre Une étincelle peut embraser la prairie lors de sa publication en 1948, puis fut reprise dans les Œuvres choisies de Mao Zedong, tome I.</p>
+              </div>
+    </div>
+    <div class="entry">
+      <div class="no">2</div>
+      <div>
+        <p class="b-zh tr-cn">信中回答了当时党内军内反复出现的疑问——"红旗到底打得多久"，论证红色政权能够在白色政权的夹缝中长期存在和发展，并系统阐述了"农村包围城市、武装夺取政权"的革命道路。</p>
+        <p class="b-en tr-en"><span class="lang-tag">EN</span>The letter answered a question that recurred within the Party and the army — "how long can the red banner keep flying?" — arguing that red political power could survive and grow amid the gaps between white regimes, and laying out the revolutionary road of encircling the cities from the countryside and seizing power by armed force.</p>
+        <p class="b-fr tr-fr"><span class="lang-tag">FR</span>La lettre répondit à une question récurrente au sein du Parti et de l'armée : « combien de temps le drapeau rouge pourra-t-il flotter ? » Elle montra que le pouvoir rouge pouvait subsister et croître dans les interstices des régimes blancs, et exposa la voie révolutionnaire d'encercler les villes depuis la campagne et de conquérir le pouvoir par la force armée.</p>
+              </div>
+    </div>
+  </section>
+
+  <!-- ===== 二、原文精选 ===== -->
+  <section class="sec" id="excerpts">
+    <div class="sec-head"><span class="sec-no">贰</span><h2>原文精选与对照</h2></div>
+
+    <div class="entry">
+      <div class="no">1</div>
+      <div>
+        <p class="src-cn">星星之火，可以燎原。</p>
+        <p class="tr-cn b-zh">一点点小火星，可以烧起整片原野的茅草。喻指弱小的新生力量，在具备条件时能够发展成强大的势力。</p>
+        <p class="tr-en b-en"><span class="lang-tag">EN</span>A single spark can start a prairie fire: a small new force, once conditions ripen, can grow into a powerful movement.</p>
+        <p class="tr-fr b-fr"><span class="lang-tag">FR</span>Une étincelle peut embraser la prairie : une jeune force faible peut, lorsque les conditions mûrissent, devenir un mouvement puissant.</p>
+              </div>
+    </div>
+
+    <div class="entry">
+      <div class="no">2</div>
+      <div>
+        <p class="src-cn">他们这种理论的来源，主要是没有把中国是一个许多帝国主义国家互相争夺的半殖民地这件事认清楚。</p>
+        <p class="tr-cn b-zh">悲观观点的认识根源，在于没有看清：中国处于多个帝国主义国家相互争夺的半殖民地地位，统治力量因而存在裂缝与空隙。</p>
+        <p class="tr-en b-en"><span class="lang-tag">EN</span>The source of such views lies chiefly in failing to see clearly that China was a semi-colony contested among many imperialist powers, which left cracks and gaps in the ruling order.</p>
+        <p class="tr-fr b-fr"><span class="lang-tag">FR</span>De telles vues tiennent surtout à ce qu'on n'a pas vu clairement que la Chine était une semi-colonie disputée entre de nombreuses puissances impérialistes, laissant des fissures dans l'ordre dominant.</p>
+              </div>
+    </div>
+
+    <div class="entry">
+      <div class="no">3</div>
+      <div>
+        <p class="src-cn">必须这样：促进革命潮流的高涨，只能经由红色政权的巩固和扩大。</p>
+        <p class="tr-cn b-zh">主张在游击区域建立并巩固红色政权、建设根据地，以扎实的阵地积累政治影响，而不是只求流动游击、等待全国总起义。</p>
+        <p class="tr-en b-en"><span class="lang-tag">EN</span>The argument was to build and consolidate red political power in guerrilla areas and develop base areas, accumulating political influence through solid footholds, rather than relying only on roving guerrilla warfare while waiting for a nationwide uprising.</p>
+        <p class="tr-fr b-fr"><span class="lang-tag">FR</span>Il s'agissait de construire et consolider le pouvoir rouge dans les zones de guérilla et de développer des bases, en accumulant l'influence politique par des ancrages solides, plutôt que de ne compter que sur une guérilla mobile en attendant un soulèvement national.</p>
+              </div>
+    </div>
+
+    <div class="entry">
+      <div class="no">4</div>
+      <div>
+        <p class="src-cn">它是站在海岸遥望海中已经看得见桅杆尖头了的一只航船，它是立于高山之巅远看东方已见光芒四射喷薄欲出的一轮朝日，它是躁动于母腹中的快要成熟了的一个婴儿。</p>
+        <p class="tr-cn b-zh">信的结尾以航船、朝日、婴儿三个意象，形容革命高潮已可望见、即将到来，在艰难处境中传达出坚定的信念。</p>
+        <p class="tr-en b-en"><span class="lang-tag">EN</span>The letter closes with three images — a ship whose masthead is already visible offshore, a rising sun glowing over the eastern horizon, a nearly mature infant stirring in the womb — conveying firm conviction amid hardship.</p>
+        <p class="tr-fr b-fr"><span class="lang-tag">FR</span>La lettre se termine sur trois images : un bateau dont la tête de mât apparaît déjà au large, un soleil levant rayonnant à l'horizon oriental, un enfant presque né remuant dans le sein maternel — une conviction ferme exprimée dans l'adversité.</p>
+              </div>
+    </div>
+  </section>
+
+  <!-- ===== 三、全文 ===== -->
+  <section class="sec" id="fulltext">
+    <div class="sec-head"><span class="sec-no">叁</span><h2>《星星之火，可以燎原》全文</h2></div>
+    <p class="sec-note b-zh">一九三〇年一月五日，原题《时局估量和红军行动问题》。据《毛泽东选集》第一卷排印，注释有删并。</p>
+
+    <svg class="scene-svg" viewBox="0 0 900 200" role="img" aria-label="书信与烛火矢量图">
+      <rect x="0" y="0" width="900" height="200" fill="#eceae1"/>
+      <!-- 信纸 -->
+      <rect x="300" y="30" width="300" height="140" rx="6" fill="#fffdf8" stroke="#dcd5c5"/>
+      <g stroke="#c9c2b0" stroke-width="1.4">
+        <line x1="320" y1="58" x2="580" y2="58"/><line x1="320" y1="80" x2="580" y2="80"/>
+        <line x1="320" y1="102" x2="560" y2="102"/><line x1="320" y1="124" x2="580" y2="124"/>
+        <line x1="320" y1="146" x2="520" y2="146"/>
+      </g>
+      <!-- 毛笔 -->
+      <g transform="translate(620,70) rotate(35)">
+        <rect x="0" y="0" width="90" height="10" rx="3" fill="#7a6e5d"/>
+        <path d="M90 0 L118 5 L90 10 Z" fill="#2c2a27"/>
+        <path d="M118 5 L128 5 L118 8 Z" fill="#a2402f"/>
+      </g>
+      <!-- 烛火 -->
+      <g transform="translate(220,90)">
+        <rect x="-8" y="20" width="16" height="50" rx="3" fill="#c7b8a2"/>
+        <path d="M0 20 C-10 10 -8 -4 0 -16 C3 -6 10 -4 8 6 C10 4 12 10 8 16 C5 20 2 20 0 20 Z" fill="#a2402f"/>
+        <path d="M0 16 C-5 10 -4 2 1 -4 C4 2 6 5 4 10 C5 9 6 12 4 15 C2 16 1 16 0 16 Z" fill="#d47a2f"/>
+      </g>
+      <text x="450" y="188" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="14" fill="#6d7a74">古田赖坊 · 秉烛夜书</text>
+    </svg>
+    <p class="fig-cap">图一：复信写于古田赖坊的简陋阁楼</p>
+
+    <div class="fulltext">
+      <p>在对于时局的估量和伴随而来的我们的行动问题上，我们党内有一部分同志还缺少正确的认识。他们虽然相信革命高潮不可避免地要到来，却不相信革命高潮有迅速到来的可能。因此他们不赞成争取江西的计划，而只赞成在福建、广东、江西之间的三个边界区域的流动游击，同时也没有在游击区域建立红色政权的深刻的观念，因此也就没有用这种红色政权的巩固和扩大去促进全国革命高潮的深刻的观念。他们似乎认为在距离革命高潮尚远的时期做这种建立政权的艰苦工作为徒劳，而希望用比较轻便的流动游击方式去扩大政治影响，等到全国各地争取群众的工作做好了，或做到某个地步了，然后再来一个全国武装起义，那时把红军的力量加上去，就成为全国范围的大革命。他们这种全国范围的、包括一切地方的、先争取群众后建立政权的理论，是于中国革命的实情不适合的。</p>
+      <p class="b-en">On assessing the situation and the action that follows, some comrades in our Party still lack a correct understanding. They accept that a revolutionary high tide is inevitable, but not that it can come swiftly. They therefore reject the plan to win Jiangxi and favor only roving guerrilla warfare across the Fujian–Guangdong–Jiangxi borderlands; they have no deep conception of establishing red political power there, nor of consolidating and expanding it to promote a nationwide high tide. They regard building such power as futile while the tide is still distant, and prefer the lighter path of roving guerrilla action to spread influence, awaiting a nationwide armed uprising to which the Red Army would later be added. This nationwide, all-inclusive theory of winning the masses before building political power does not fit the realities of the Chinese revolution.</p>
+      <p class="b-fr">Sur l'appréciation de la situation et de l'action qui en découle, certains camarades manquent encore d'une juste compréhension. Ils admettent que la haute vague révolutionnaire est inévitable, mais non qu'elle puisse venir vite. Ils rejettent donc le plan de conquérir le Jiangxi et ne favorisent qu'une guérilla mobile dans les confins Fujian-Guangdong-Jiangxi ; ils ne conçoivent pas profondément l'établissement d'un pouvoir rouge, ni sa consolidation pour hâter une haute vague nationale. Ils jugent futile ce travail de pouvoir tant que la vague est lointaine, et préfèrent la guérilla légère pour élargir l'influence, en attendant un soulèvement armé national auquel s'ajouterait l'Armée rouge. Cette théorie nationale, générale, qui conquiert les masses avant de bâtir le pouvoir, ne convient pas aux réalités de la révolution chinoise.</p>
+      <p>他们的这种理论的来源，主要是没有把中国是一个许多帝国主义国家互相争夺的半殖民地这件事认清楚。如果认清了中国是一个许多帝国主义国家互相争夺的半殖民地，则一，就会明白全世界何以只有中国有这种统治阶级内部互相长期混战的怪事，而且何以混战一天激烈一天，一天扩大一天，何以始终不能有一个统一的政权。二，就会明白农民问题的严重性，因之，也就会明白农村起义何以有现在这样的全国规模的发展。三，就会明白工农民主政权这个口号的正确。四，就会明白相应于全世界只有中国有统治阶级内部长期混战的一件怪事而产生出来的另一件怪事，即红军和游击队的存在和发展，以及伴随着红军和游击队而来的，成长于四围白色政权中的小块红色区域的存在和发展（中国以外无此怪事）。五，也就会明白红军、游击队和红色区域的建立和发展，是半殖民地中国在无产阶级领导之下的农民斗争的最高形式，和半殖民地农民斗争发展的必然结果；并且无疑义地是促进全国革命高潮的最重要因素。六，也就会明白单纯的流动游击政策，不能完成促进全国革命高潮的任务，而朱德毛泽东式、方志敏式之有根据地的，有计划地建设政权的，深入土地革命的，扩大人民武装的路线是经由乡赤卫队、区赤卫大队、县赤卫总队、地方红军直至正规红军这样一套办法的，政权发展是波浪式地向前扩大的，等等的政策，无疑义地是正确的。必须这样，才能树立全国革命群众的信仰，如苏联之于全世界然。必须这样，才能给反动统治阶级以甚大的困难，动摇其基础而促进其内部的分解。也必须这样，才能真正地创造红军，成为将来大革命的主要工具。总而言之，必须这样，才能促进革命的高潮。</p>
+      <p class="b-en">The source of this theory lies chiefly in failing to recognize that China is a semi-colony contested among many imperialist powers. Once this is recognized, one can see: first, why alone in China does the ruling class fight prolonged internal wars, growing fiercer and wider by the day, yet never form a unified regime; second, the gravity of the peasant question, and why rural uprisings have spread on a national scale; third, why the slogan of a workers' and peasants' democratic regime is correct; fourth, the other anomaly produced by that prolonged internal war — the existence and growth of the Red Army, guerrilla forces, and the small red areas amid surrounding white regimes, an anomaly found nowhere outside China; fifth, that the building and growth of the Red Army, guerrilla forces and red areas is the highest form of peasant struggle under proletarian leadership in semi-colonial China, an inevitable result of its peasant struggle, and undoubtedly the most important factor promoting the nationwide high tide; sixth, that a mere roving guerrilla policy cannot promote that tide, whereas the line followed by the Zhu–Mao and Fang Zhimin models — base areas, planned power-building, deep agrarian revolution, expansion of the people's armed forces through village guards, district and county guard bodies, local Red Army up to regular Red Army, with power expanding in waves — is undoubtedly correct. Only thus can the faith of the national revolutionary masses be established, as the Soviet Union did for the world; only thus can heavy difficulties be imposed on the reactionary rulers, shaking their foundation and hastening internal decomposition; only thus can a genuine Red Army be created as the main instrument of the future great revolution. In short, only thus can the revolutionary high tide be promoted.</p>
+      <p class="b-fr">L'origine de cette théorie tient surtout à ce que l'on n'a pas reconnu que la Chine est une semi-colonie disputée entre de nombreuses puissances impérialistes. Une fois cela reconnu, on comprend : premièrement, pourquoi seule la Chine voit sa classe dirigeante se livrer à des guerres internes prolongées, de plus en plus vives et étendues, sans jamais former un régime unifié ; deuxièmement, la gravité de la question paysanne et l'ampleur nationale des soulèvements ruraux ; troisièmement, la justesse du slogan d'un pouvoir démocratique ouvrier-paysan ; quatrièmement, l'autre anomalie née de cette guerre prolongée — l'existence et le développement de l'Armée rouge, des guérillas et des petites régions rouges au milieu des régimes blancs environnants, anomalie sans équivalent hors de Chine ; cinquièmement, que la formation et la croissance de ces forces et zones rouges sont la forme la plus haute de la lutte paysanne sous direction prolétarienne dans la Chine semi-coloniale, résultat inévitable de cette lutte, et le facteur le plus important pour hâter la haute vague nationale ; sixièmement, qu'une simple guérilla mobile ne peut hâter cette vague, tandis que la ligne des modèles Zhu-Mao et Fang Zhimin — bases militaires, construction planifiée du pouvoir, révolution agraire profonde, expansion des forces armées populaires par les gardes de village, de district et de comté, armée rouge locale puis régulière, le pouvoir s'étendant par vagues — est incontestablement correcte. Ce n'est qu'ainsi que l'on peut créer la foi des masses révolutionnaires nationales, comme l'Union soviétique l'a fait pour le monde ; imposer de graves difficultés aux dirigeants réactionnaires, ébranler leur base et hâter leur décomposition interne ; et créer une véritable Armée rouge, principal instrument de la future grande révolution. Bref, ce n'est qu'ainsi que la haute vague révolutionnaire peut être promue.</p>
+      <p>犯着革命急性病的同志们不切当地看大了革命的主观力量，而看小了反革命力量。这种估量，多半是从主观主义出发。其结果，无疑地是要走上盲动主义的道路。另一方面，如果把革命的主观力量看小了，把反革命力量看大了，这也是一种不切当的估量，又必然要产生另一方面的坏结果。因此，在判断中国政治形势的时候，需要认识下面的这些要点：</p>
+      <p class="b-en">Comrades suffering from revolutionary impatience overestimate the revolutionary subjective force and underestimate the counter-revolutionary force; such estimates mostly spring from subjectivism and lead toward adventurism. On the other hand, underestimating the revolutionary force and overestimating the counter-revolutionary force is likewise an improper estimate, producing its own bad results. In judging China's political situation, the following points must be grasped:</p>
+      <p class="b-fr">Les camarades atteints d'impatience révolutionnaire surestiment la force subjective révolutionnaire et sous-estiment la force contre-révolutionnaire ; de telles appréciations relèvent surtout du subjectivisme et conduisent à l'aventurisme. À l'inverse, sous-estimer la force révolutionnaire et surestimer la force contre-révolutionnaire est une appréciation tout aussi inadéquate, qui produit d'autres mauvais résultats. Pour juger la situation politique chinoise, il faut saisir les points suivants :</p>
+      <p>（一）现在中国革命的主观力量虽然弱，但是立足于中国落后的脆弱的社会经济组织之上的反动统治阶级的一切组织（政权、武装、党派等）也是弱的。这样就可以解释现在西欧各国的革命的主观力量虽然比现在中国的革命的主观力量也许要强些，但因为它们的反动统治阶级的力量比中国的反动统治阶级的力量更要强大许多倍，所以仍然不能即时爆发革命。现时中国革命的主观力量虽然弱，但是因为反革命力量也是相对地弱的，所以中国革命的走向高潮，一定会比西欧快。</p>
+      <p class="b-en">(1) China's revolutionary subjective force is weak today, but so are all the reactionary ruling organizations — regimes, armed forces, parties — resting on China's backward and fragile social and economic structure. This explains why revolutionary forces in Western Europe may be somewhat stronger than China's, yet cannot erupt into revolution at once: their reactionary ruling classes are many times stronger. In China, although the revolutionary force is weak, the counter-revolutionary force is also relatively weak, so China's advance toward a high tide will certainly be faster than Western Europe's.</p>
+      <p class="b-fr">(1) La force subjective révolutionnaire de la Chine est faible aujourd'hui, mais toutes les organisations dirigeantes réactionnaires — pouvoirs, armées, partis — reposant sur sa structure sociale et économique arriérée et fragile le sont aussi. Cela explique pourquoi les forces révolutionnaires d'Europe de l'Ouest, peut-être un peu plus fortes, n'y éclatent pas aussitôt : leurs classes dirigeantes réactionnaires y sont plusieurs fois plus puissantes. En Chine, la force révolutionnaire est faible, mais la force contre-révolutionnaire l'est aussi relativement ; l'avance vers la haute vague y sera donc plus rapide qu'en Europe de l'Ouest.</p>
+      <p>（二）一九二七年革命失败以后，革命的主观力量确实大为削弱了。剩下的一点小小的力量，若仅依据某些现象来看，自然要使同志们（作这样看法的同志们）发生悲观的念头。但若从实质上看，便大大不然。这里用得着中国的一句老话：“星星之火，可以燎原。”这就是说，现在虽只有一点小小的力量，但是它的发展会是很快的。它在中国的环境里不仅是具备了发展的可能性，简直是具备了发展的必然性，这在五卅运动及其以后的大革命运动已经得了充分的证明。我们看事情必须要看它的实质，而把它的现象只看作入门的向导，一进了门就要抓住它的实质，这才是可靠的科学的分析方法。</p>
+      <p class="b-en">(2) After the 1927 defeat, the revolutionary subjective force was greatly weakened. Seen only from certain appearances, the small force that remained would naturally breed pessimism among comrades. In substance it is quite otherwise. An old Chinese saying applies here: a single spark can start a prairie fire. That is, the present force is small, but its development will be rapid. In China's environment it has not merely the possibility but the necessity of development, as fully proved by the May 30th Movement and the great revolution that followed. We must look at the substance of things, treating appearances only as a guide through the door; once inside, we must grasp the substance — the reliable scientific method of analysis.</p>
+      <p class="b-fr">(2) Après la défaite de 1927, la force subjective révolutionnaire fut considérablement affaiblie. Vu seulement par certains phénomènes, le peu de force restant devait naturellement nourrir le pessimisme chez les camarades. En substance, il en va tout autrement. Un vieux proverbe chinois s'applique ici : une étincelle peut embraser la prairie. La force présente est petite, mais son développement sera rapide. Dans l'environnement chinois, elle n'a pas seulement la possibilité, mais la nécessité de se développer, comme l'ont pleinement prouvé le mouvement du 30 mai et la grande révolution qui suivit. Il faut regarder la substance des choses, ne prendre les apparences que pour un guide d'entrée ; une fois la porte franchie, saisir la substance : voilà la méthode scientifique d'analyse fiable.</p>
+      <p>（三）对反革命力量的估量也是这样，决不可只看它的现象，要去看它的实质。当湘赣边界割据的初期，有些同志真正相信了当时湖南省委的不正确的估量，把阶级敌人看得一钱不值；到现在还传为笑谈的所谓“十分动摇”、“恐慌万状”两句话，就是那时（一九二八年五月至六月）湖南省委估量湖南的统治者鲁涤平的形容词。在这种估量之下，就必然要产生政治上的盲动主义。但是到了同年十一月至去年二月（蒋桂战争尚未爆发之前）约四个月期间内，敌人的第三次“会剿”临到了井冈山的时候，一部分同志又有“红旗到底打得多久”的疑问提出来了。其实，那时英、美、日在中国的斗争已到十分露骨的地步，蒋桂冯混战的形势业已形成，实质上是反革命潮流开始下落，革命潮流开始复兴的时候。但是在那个时候，不但红军和地方党内有一种悲观的思想，就是中央那时也不免为那种表面上的情况所迷惑，而发生了悲观的论调。中央二月来信就是代表那时候党内悲观分析的证据。</p>
+      <p class="b-en">(3) The estimate of the counter-revolutionary force is the same: appearances alone must not be trusted; its substance must be examined. In the early days of the Hunan–Jiangxi border enclave, some comrades genuinely believed the incorrect estimate of the Hunan Provincial Committee, holding the class enemy to be worthless; the phrases greatly shaken and panic-stricken, still quoted as a joke today, were its adjectives for Hunan's ruler Lu Diping in May–June 1928. Such an estimate necessarily produced political adventurism. But from November that year to February last year, before the Chiang–Gui war, during the four months when the enemy's third encirclement and suppression reached Jinggangshan, some comrades again raised the question how long the red banner could keep flying. In fact, by then the rivalry of Britain, the United States and Japan in China had grown blatant, and the Chiang–Gui–Feng war had taken shape; in substance the counter-revolutionary tide had begun to ebb and the revolutionary tide to revive. Yet at that time pessimism existed not only in the Red Army and local Party but even in the Central Committee, misled by surface appearances; the Central Committee's February letter is evidence of that pessimistic analysis.</p>
+      <p class="b-fr">(3) L'appréciation de la force contre-révolutionnaire suit la même règle : il ne faut pas se fier aux apparences, mais examiner la substance. Au début de l'enclave frontalière Hunan-Jiangxi, certains camarades crurent vraiment l'appréciation incorrecte du comité provincial du Hunan, tenant l'ennemi de classe pour sans valeur ; les expressions fort ébranlé et affolement total, encore citées en plaisanterie, qualifiaient alors le dirigeant du Hunan, Lu Diping, en mai-juin 1928. Une telle appréciation produisit forcément l'aventurisme politique. Mais de novembre de la même année à février de l'année précédente, avant la guerre Chiang-Gui, pendant les quatre mois où la troisième campagne d'encerclement ennemie atteignit le Jinggangshan, certains camarades reprirent la question : combien de temps le drapeau rouge flotterait-il ? En réalité, la rivalité de la Grande-Bretagne, des États-Unis et du Japon en Chine était devenue alors très manifeste, et la guerre Chiang-Gui-Feng s'était formée ; en substance, la vague contre-révolutionnaire commençait à refluer et la vague révolutionnaire à remonter. Pourtant, le pessimisme régnait alors non seulement dans l'Armée rouge et le Parti local, mais aussi au Comité central, trompé par les apparences ; la lettre de février du Comité central atteste cette analyse pessimiste.</p>
+      <p>（四）现时的客观情况，还是容易给只观察当前表面现象不观察实质的同志们以迷惑。特别是我们在红军中工作的人，一遇到败仗，或四面被围，或强敌跟追的时候，往往不自觉地把这种一时的特殊的小的环境，一般化扩大化起来，仿佛全国全世界的形势概属未可乐观，革命胜利的前途未免渺茫得很。所以有这种抓住表面抛弃实质的观察，是因为他们对于一般情况的实质并没有科学地加以分析。如问中国革命高潮是否快要到来，只有详细地去察看引起革命高潮的各种矛盾是否真正向前发展了，才能作决定。既然国际上帝国主义相互之间、帝国主义和殖民地之间、帝国主义和它们本国的无产阶级之间的矛盾是发展了，帝国主义争夺中国的需要就更迫切了。帝国主义争夺中国一迫切，帝国主义和整个中国的矛盾，帝国主义者相互间的矛盾，就同时在中国境内发展起来，因此就造成中国各派反动统治者之间的一天天扩大、一天天激烈的混战，中国各派反动统治者之间的矛盾，就日益发展起来。伴随各派反动统治者之间的矛盾——军阀混战而来的，是赋税的加重，这样就会促令广大的负担赋税者和反动统治者之间的矛盾日益发展。伴随着帝国主义和中国民族工业的矛盾而来的，是中国民族工业得不到帝国主义的让步的事实，这就发展了中国资产阶级和中国工人阶级之间的矛盾，中国资本家从拚命压榨工人找出路，中国工人则给以抵抗。伴随着帝国主义的商品侵略、中国商业资本的剥蚀和政府的赋税加重等项情况，便使地主阶级和农民的矛盾更加深刻化，即地租和高利贷的剥削更加重了，农民则更加仇恨地主。因为外货的压迫、广大工农群众购买力的枯竭和政府赋税的加重，使得国货商人和独立生产者日益走上破产的道路。因为反动政府在粮饷不足的条件之下无限制地增加军队，并因此而使战争一天多于一天，使得士兵群众经常处在困苦的环境之中。因为国家的赋税加重，地主的租息加重和战祸的日广一日，造成了普遍于全国的灾荒和匪祸，使得广大的农民和城市贫民走上求生不得的道路。因为无钱开学，许多在学学生有失学之忧；因为生产落后，许多毕业学生无就业之望。如果我们认识了以上这些矛盾，就知道中国是处在怎样一种皇皇不可终日的局面之下，处在怎样一种混乱状态之下。就知道反帝反军阀反地主的革命高潮，是怎样不可避免，而且是很快会要到来。中国是全国都布满了干柴，很快就会燃成烈火。“星火燎原”的话，正是时局发展的适当的描写。只要看一看许多地方工人罢工、农民暴动、士兵哗变、学生罢课的发展，就知道这个“星星之火”，距“燎原”的时期，毫无疑义地是不远了。</p>
+      <p class="b-en">(4) The present objective situation easily misleads comrades who watch only surface appearances, not substance. Especially those working in the Red Army: once defeated, surrounded on all sides, or pursued by a strong enemy, they often generalize and magnify a temporary, special, small environment, as if the whole national and world situation were beyond hope and revolutionary victory too remote. Such observation grasps the surface and abandons the substance because the substance of the general situation has not been scientifically analyzed. To ask whether the revolutionary high tide is near, one must examine in detail whether the contradictions that cause it are truly developing forward. Internationally, contradictions among imperialist powers, between imperialists and colonies, and between imperialists and their own proletariat have developed, making their need to contest China more urgent. Once that contest grows urgent, the contradiction between imperialism and all China, and among the imperialists themselves, develop inside China, producing the daily wider and fiercer wars among reactionary rulers, whose contradictions grow daily. Warlord wars bring heavier taxes, deepening the contradiction between the broad tax-paying masses and the reactionary rulers. The contradiction between imperialism and Chinese national industry — the fact that national industry gains no imperialist concession — deepens the contradiction between the Chinese bourgeoisie and workers; capitalists seek relief by squeezing workers, who resist. Imperialist commodity invasion, erosion by Chinese commercial capital, and heavier government taxes deepen the landlord–peasant contradiction: rent and usury weigh heavier, and peasants hate landlords more. Foreign goods, drained purchasing power of workers and peasants, and heavier taxes drive domestic merchants and independent producers toward bankruptcy. Reactionary governments expand armies without limit under insufficient pay and rations, multiplying wars and keeping soldiers in hardship. Heavier state taxes, landlord rents and interest, and spreading war produce nationwide famine and banditry, driving peasants and urban poor to desperation. Students lack money to stay in school; graduates face no prospect of employment. Recognizing these contradictions, one sees China in a state of constant turmoil and chaos; an anti-imperialist, anti-warlord, anti-landlord high tide is unavoidable and will soon arrive. The whole country is spread with dry firewood, soon to burn into fierce flame. A spark starting a prairie fire aptly describes the situation. Looking at workers' strikes, peasant uprisings, soldiers' mutinies and student boycotts in many places, one sees this spark is undoubtedly not far from the prairie fire.</p>
+      <p class="b-fr">(4) La situation objective actuelle égare facilement les camarades qui n'observent que les apparences, non la substance. Surtout ceux qui travaillent dans l'Armée rouge : après une défaite, un encerclement ou une poursuite par un ennemi fort, ils généralisent et amplifient souvent un environnement temporaire, particulier et petit, comme si toute la situation nationale et mondiale était sans espoir et la victoire révolutionnaire lointaine. Une telle observation saisit la surface et abandonne la substance, car la substance de la situation générale n'a pas été analysée scientifiquement. Pour savoir si la haute vague est proche, il faut examiner en détail si les contradictions qui la provoquent se développent vraiment vers l'avant. Sur le plan international, les contradictions entre puissances impérialistes, entre impérialismes et colonies, entre impérialismes et leur propre prolétariat se sont développées, rendant plus urgent leur besoin de disputer la Chine. Cette concurrence rend urgentes la contradiction entre l'impérialisme et la Chine tout entière, et celle entre impérialistes eux-mêmes, qui se développent en Chine, produisant les guerres chaque jour plus larges et plus vives entre dirigeants réactionnaires, dont les contradictions croissent. Les guerres de warlords alourdissent les impôts, approfondissant la contradiction entre les grandes masses contribuables et les dirigeants réactionnaires. La contradiction entre l'impérialisme et l'industrie nationale chinoise — celle-ci ne obtenant aucune concession — approfondit la contradiction entre bourgeoisie et ouvriers chinois ; les capitalistes cherchent issue en pressant les ouvriers, qui résistent. L'invasion des marchandises impérialistes, l'érosion du capital commercial chinois et l'alourdissement des impôts gouvernementaux creusent la contradiction entre propriétaires et paysans : rentes et usure pèsent plus lourd, les paysans haïssent plus les propriétaires. Les marchandises étrangères, l'épuisement du pouvoir d'achat des ouvriers et paysans et les impôts accrus mènent négociants nationaux et petits producteurs à la faillite. Les gouvernements réactionnaires gonflent les armées sans limite sous des soldes et rations insuffisants, multipliant les guerres et maintenant les soldats dans la misère. Impôts, rentes et intérêts alourdis, guerres étendues produisent famines et brigandage sur tout le pays, poussant paysans et pauvres urbains au désespoir. Les étudiants manquent d'argent pour poursuivre leurs études ; les diplômés n'ont aucune perspective d'emploi. En reconnaissant ces contradictions, on voit la Chine dans un trouble et un chaos constants : la haute vague anti-impérialiste, anti-warlord, anti-propriétaire est inévitable et viendra bientôt. Le pays tout entier est couvert de bois sec, prêt à prendre feu. L'étincelle qui embrase la prairie décrit justement la situation. À voir grèves ouvrières, soulèvements paysans, mutineries militaires et grèves étudiantes en de nombreux lieux, on voit que cette étincelle n'est sans doute pas loin de l'embrasement.</p>
+      <p>上面的话的大意，在去年四月五日前委给中央的信中，就已经有了。那封信上说：</p>
+      <p class="b-en">The gist of the above already appeared in the letter of the Front Committee to the Central Committee on April 5 last year. That letter said:</p>
+      <p class="b-fr">L'essentiel de ce qui précède figurait déjà dans la lettre du Comité d'avant-garde au Comité central du 5 avril de l'année précédente. Cette lettre disait :</p>
+      <p class="quote">“中央此信（去年二月七日）对客观形势和主观力量的估量，都太悲观了。国民党三次‘进剿’井冈山，表示了反革命的最高潮。然至此为止，往后便是反革命潮流逐渐低落，革命潮流逐渐升涨。党的战斗力组织力虽然弱如到中央所云，但在反革命潮流逐渐低落的形势之下，恢复一定很快，党内干部分子的消极态度也会迅速消灭。群众是一定归向我们的。屠杀主义固然是为渊驱鱼，改良主义也再不能号召群众了。群众对国民党的幻想一定很快地消灭。在将来的形势之下，什么党派都是不能和共产党争群众的。党的六次大会所指示的政治路线和组织路线是对的：革命的现时阶段是民权主义而不是社会主义，党的目前任务是争取群众而不是马上举行暴动。但是革命的发展将是很快的，武装暴动的宣传和准备应该采取积极的态度。在大混乱的现局之下，只有积极的口号积极的态度才能领导群众。党的战斗力的恢复也一定要在这种积极态度之下才有可能。……无产阶级领导是革命胜利的唯一关键。党的无产阶级基础的建立，中心区域产业支部的创造，是目前党在组织方面的重要任务；但是在同时，农村斗争的发展，小区域红色政权的建立，红军的创造和扩大，尤其是帮助城市斗争、促进革命潮流高涨的主要条件。所以，抛弃城市斗争，是错误的；但是畏惧农民势力的发展，以为将超过工人的势力而不利于革命，如果党员中有这种意见，我们以为也是错误的。因为半殖民地中国的革命，只有农民斗争得不到工人的领导而失败，没有农民斗争的发展超过工人的势力而不利于革命本身的。”</p>
+      <p class="b-en quote">This Central letter, of February 7 last year, is too pessimistic in its estimate of the objective situation and subjective force. The Kuomintang's third encirclement and suppression of Jinggangshan marked the peak of the counter-revolution; beyond this point the counter-revolutionary tide gradually ebbed and the revolutionary tide rose. Though the Party's fighting and organizational strength is weak, as the Central Committee says, under the ebbing counter-revolutionary tide recovery will come quickly, and the negative attitude of Party cadres will soon vanish. The masses will certainly turn to us. Massacreism drives fish to deep waters, and reformism can no longer rally the masses; their illusions about the Kuomintang will soon vanish. In the coming situation no party can compete with the Communist Party for the masses. The political and organizational line indicated by the Sixth Party Congress is correct: the present stage of the revolution is democratic, not socialist; the Party's present task is to win the masses, not to launch an uprising at once. But the revolution will develop rapidly; propaganda and preparation for armed uprising should take an active attitude. In the great chaos of the present situation, only active slogans and an active attitude can lead the masses; recovery of the Party's fighting strength is possible only under such an active attitude. Proletarian leadership is the sole key to victory. Building the Party's proletarian foundation and creating industrial branches in central areas are present organizational tasks; but at the same time, developing rural struggle, establishing small red regimes, creating and expanding the Red Army are especially the main conditions to aid urban struggle and promote the rising revolutionary tide. To abandon urban struggle is wrong; yet to fear the development of peasant forces, thinking it would exceed workers' forces and harm the revolution, would also be wrong among Party members. In semi-colonial China, only peasant struggle failing under workers' leadership can fail; there is no case of peasant struggle growing beyond worker forces and harming the revolution itself.</p>
+      <p class="b-fr quote">Cette lettre centrale, du 7 février de l'année précédente, est trop pessimiste dans son appréciation de la situation objective et de la force subjective. La troisième campagne d'encerclement du Kuomintang contre le Jinggangshan marqua le sommet de la contre-révolution ; au-delà, la vague contre-révolutionnaire reflua graduellement et la vague révolutionnaire monta. Bien que la force combattante et organisationnelle du Parti soit faible, comme le dit le Comité central, dans le reflux de la vague contre-révolutionnaire la reprise viendra vite, et l'attitude négative des cadres disparaîtra bientôt. Les masses se tourneront certainement vers nous. Le terrorisme chasse le poisson vers les eaux profondes, et le réformisme ne peut plus rallier les masses ; leurs illusions sur le Kuomintang disparaîtront vite. Dans la situation à venir, aucun parti ne peut disputer les masses au Parti communiste. La ligne politique et organisationnelle indiquée par le VIe Congrès du Parti est correcte : l'étape actuelle de la révolution est démocratique, non socialiste ; la tâche présente du Parti est de conquérir les masses, non de soulever aussitôt un soulèvement. Mais la révolution se développera vite ; la propagande et la préparation du soulèvement armé doivent adopter une attitude active. Dans le grand chaos actuel, seuls des mots d'ordre actifs et une attitude active peuvent conduire les masses ; la reprise de la force combattante du Parti n'est possible que sous cette attitude active. La direction prolétarienne est la seule clé de la victoire. Bâtir la base prolétarienne du Parti et créer des branches industrielles dans les régions centrales sont les tâches organisationnelles actuelles ; mais en même temps, développer la lutte rurale, établir de petits régimes rouges, créer et étendre l'Armée rouge sont surtout les conditions principales pour aider la lutte urbaine et hâter la hausse de la vague révolutionnaire. Abandonner la lutte urbaine est une erreur ; mais craindre le développement des forces paysannes, pensant qu'elles dépasseraient les forces ouvrières et nuiraient à la révolution, serait aussi une erreur chez les membres du Parti. Dans la Chine semi-coloniale, seule une lutte paysanne sans direction ouvrière peut échouer ; il n'existe pas de cas où la lutte paysanne croissant au-delà des forces ouvrières nuirait à la révolution elle-même.</p>
+      <p>这封信对红军的行动策略问题有如下的答复：</p>
+      <p class="b-en">The letter answered the question of the Red Army's operational strategy as follows:</p>
+      <p class="b-fr">La lettre répondit ainsi à la question de la stratégie opérationnelle de l'Armée rouge :</p>
+      <p class="quote">“中央要我们将队伍分得很小，散向农村中，朱、毛离开队伍，隐匿大的目标，目的在于保存红军和发动群众。这是一种不切实际的想法。以连或营为单位，单独行动，分散在农村中，用游击的战术发动群众，避免目标，我们从一九二七年冬天就计划过，而且多次实行过，但是都失败了。因为：（一）主力红军多不是本地人，和地方赤卫队来历不同。（二）分小则领导不健全，恶劣环境应付不来，容易失败。（三）容易被敌人各个击破。（四）愈是恶劣环境，队伍愈须集中，领导者愈须坚决奋斗，方能团结内部，应付敌人。只有在好的环境里才好分兵游击，领导者也不如在恶劣环境时的刻不能离。”</p>
+      <p class="b-en quote">The Central Committee asks us to split our forces into tiny detachments dispersed in the countryside, with Zhu and Mao leaving the ranks to conceal a large target, in order to preserve the Red Army and mobilize the masses. This is an impractical idea. Acting alone by company or battalion, dispersed in the countryside, using guerrilla tactics to mobilize the masses and avoid being targeted — we planned this from the winter of 1927 and tried it repeatedly, but failed. Because: (1) the main Red Army troops are mostly not locals, unlike the local guards; (2) split small, leadership is incomplete and cannot cope with harsh conditions, making failure easy; (3) the enemy can destroy us piecemeal; (4) the harsher the environment, the more concentrated the force must be, and the more resolute the leaders, to hold the ranks together and face the enemy. Only in good conditions should troops be dispersed for guerrilla action; leaders cannot be detached as they can in harsh conditions.</p>
+      <p class="b-fr quote">Le Comité central nous demande de diviser nos forces en minuscules détachements dispersés dans la campagne, Zhu et Mao quittant les troupes pour cacher un grand objectif, afin de préserver l'Armée rouge et mobiliser les masses. C'est une idée irréalisable. Agir seuls par compagnie ou bataillon, dispersés dans la campagne, par la tactique de guérilla pour mobiliser les masses et éviter d'être visés, nous l'avons planifié dès l'hiver 1927 et essayé à plusieurs reprises, mais sans succès. Car : (1) les troupes principales de l'Armée rouge ne sont pour la plupart pas originaires du lieu, contrairement aux gardes locaux ; (2) divisées en petit, la direction est incomplète, ne peut faire face aux conditions rudes et échoue facilement ; (3) l'ennemi peut nous battre séparément ; (4) plus l'environnement est rude, plus la force doit être concentrée, et les dirigeants résolus, pour tenir les rangs et affronter l'ennemi. Ce n'est que dans de bonnes conditions que l'on peut disperser les troupes en guérilla ; les dirigeants ne peuvent s'en détacher comme en milieu rude.</p>
+      <p>这一段话的缺点是：所举不能分兵的理由，都是消极的，这是很不够的。兵力集中的积极的理由是：集中了才能消灭大一点的敌人，才能占领城镇。消灭了大一点的敌人，占领了城镇，才能发动大范围的群众，建立几个县联在一块的政权。这样才能耸动远近的视听（所谓扩大政治影响），才能于促进革命高潮发生实际的效力。例如我们前年干的湘赣边界政权，去年干的闽西政权，都是这种兵力集中政策的结果。这是一般的原则。至于说到也有分兵的时候没有呢？也是有的。前委给中央的信上说了红军的游击战术，那里面包括了近距离的分兵：</p>
+      <p class="b-en">The weakness of this passage is that its reasons against splitting forces are all negative, which is far from enough. The positive reasons for concentration are: only when concentrated can we destroy larger enemy forces and occupy towns; only after destroying larger forces and occupying towns can we mobilize broad masses and establish a regime linking several counties; only thus can we move near and far, the so-called expanding political influence, and exert real effect in promoting the high tide. The Hunan–Jiangxi border regime the year before last and the western Fujian regime last year were both results of this concentration policy. This is the general principle. Were there times to split troops? Yes. The Front Committee's letter to the Central Committee described the Red Army's guerrilla tactics, including short-distance splitting:</p>
+      <p class="b-fr">Le défaut de ce passage est que ses raisons contre la division des forces sont toutes négatives, ce qui est bien insuffisant. Les raisons positives de la concentration sont : concentrées, les forces ne peuvent détruire un ennemi plus important et occuper des bourgs ; ce n'est qu'après avoir détruit des forces ennemies plus importantes et occupé des bourgs que l'on peut mobiliser de larges masses et établir un régime reliant plusieurs comtés ; ce n'est qu'ainsi que l'on peut ébranler le proche et le lointain, élargissement de l'influence politique, et agir réellement pour hâter la haute vague. Le régime frontalier Hunan-Jiangxi de l'avant-dernière année et le régime du Fujian occidental de l'année précédente résultèrent tous deux de cette politique de concentration. Voilà le principe général. Y eut-il des moments de division des troupes ? Oui. La lettre du Comité d'avant-garde au Comité central décrivait les tactiques de guérilla de l'Armée rouge, dont la division à courte distance :</p>
+      <p class="quote">“我们三年来从斗争中所得的战术，真是和古今中外的战术都不同。用我们的战术，群众斗争的发动是一天比一天扩大的，任何强大的敌人是奈何我们不得的。我们的战术就是游击的战术。大要说来是：‘分兵以发动群众，集中以应付敌人。’‘敌进我退，敌驻我扰，敌疲我打，敌退我追。’‘固定区域的割据，用波浪式的推进政策。强敌跟追，用盘旋式的打圈子政策。’‘很短的时间，很好的方法，发动很大的群众。’这种战术正如打网，要随时打开，又要随时收拢。打开以争取群众，收拢以应付敌人。三年以来，都是用的这种战术。”</p>
+      <p class="b-en quote">The tactics we gained through three years of struggle are truly unlike any past or present, Chinese or foreign. With our tactics, mass struggle grows wider day by day, and no strong enemy can overcome us. Our tactics are guerrilla tactics, in brief: split troops to mobilize the masses; concentrate to face the enemy. When the enemy advances, we withdraw; when he camps, we harass; when he tires, we strike; when he retreats, we pursue. In fixed regional enclaves, advance in waves; when a strong enemy pursues, use circling, encircling maneuvers. In a very short time, by a very good method, mobilize very broad masses. This tactic is like casting a net: opened and gathered at any time; opened to win the masses, gathered to face the enemy. These three years have used this tactic throughout.</p>
+      <p class="b-fr quote">Les tactiques acquises en trois années de lutte sont vraiment différentes de toutes celles d'autrefois ou d'aujourd'hui, chinoises ou étrangères. Avec nos tactiques, la lutte des masses s'étend chaque jour, et aucun ennemi puissant ne peut nous vaincre. Nos tactiques sont des tactiques de guérilla, en bref : diviser les troupes pour mobiliser les masses ; concentrer pour affronter l'ennemi. L'ennemi avance, nous nous retirons ; il campe, nous harcelons ; il se fatigue, nous frappons ; il recule, nous poursuivons. Dans les enclaves régionales fixes, avancer par vagues ; devant la poursuite d'un ennemi fort, manœuvrer en cercles. En très peu de temps, par une très bonne méthode, mobiliser de très larges masses. Cette tactique est comme un filet : ouvert et refermé à tout moment ; ouvert pour conquérir les masses, refermé pour affronter l'ennemi. Ces trois années ont employé cette tactique partout.</p>
+      <p>这里所谓“打开”，就是指近距离的分兵。例如湘赣边界第一次打下永新时，二十九团和三十一团在永新境内的分兵。又如第三次打下永新时，二十八团往安福边境，二十九团往莲花，三十一团往吉安边界的分兵。又如去年四月至五月在赣南各县的分兵，七月在闽西各县的分兵。至于远距离的分兵，则要在好一点的环境和在比较健全的领导机关两个条件之下才有可能。因为分兵的目的，是为了更能争取群众，更能深入土地革命和建立政权，更能扩大红军和地方武装。若不能达到这些目的，或者反因分兵而遭受失败，削弱了红军的力量，例如前年八月湘赣边界分兵打郴州那样，则不如不分为好。如果具备了上述两个条件，那就无疑地应该分兵，因为在这两个条件下，分散比集中更有利。</p>
+      <p class="b-en">The so-called opening here means short-distance splitting. For example, when Yongxin was first taken on the Hunan–Jiangxi border, the 29th and 31st regiments split within Yongxin; when it was taken the third time, the 28th regiment moved toward the Anfu border, the 29th toward Lianhua, the 31st toward the Ji'an border; again in April–May last year the split across southern Jiangxi counties, and in July across western Fujian counties. Long-distance splitting, however, is possible only under two conditions: a somewhat better environment and a relatively sound leadership body. Splitting aims better to win the masses, deepen the agrarian revolution and build power, and expand the Red Army and local armed forces. If these ends are not achieved, or splitting instead brings defeat and weakens the Red Army — as in the August campaign against Chenzhou the year before last — it is better not to split. With the two conditions above, splitting should undoubtedly be adopted, since under them dispersion is more advantageous than concentration.</p>
+      <p class="b-fr">L'ouverture dont il s'agit désigne la division à courte distance. Par exemple, lors de la première prise de Yongxin à la frontière Hunan-Jiangxi, les 29e et 31e régiments se divisèrent dans le Yongxin ; lors de la troisième prise, le 28e régiment se porta vers la frontière d'Anfu, le 29e vers Lianhua, le 31e vers la frontière de Ji'an ; puis en avril-mai de l'année précédente la division dans les comtés du Jiangxi méridional, et en juillet dans ceux du Fujian occidental. La division à longue distance n'est possible que sous deux conditions : un environnement un peu meilleur et un organe de direction relativement sain. La division vise à mieux conquérir les masses, approfondir la révolution agraire et bâtir le pouvoir, et étendre l'Armée rouge et les forces armées locales. Si ces fins ne sont pas atteintes, ou si la division entraîne au contraire une défaite et affaiblit l'Armée rouge — comme lors de la campagne de Chenzhou en août de l'avant-dernière année —, il vaut mieux ne pas diviser. Les deux conditions réunies, la division doit être adoptée sans doute, car dans ce cas la dispersion est plus avantageuse que la concentration.</p>
+      <p>中央二月来信的精神是不好的，这封信给了四军党内一部分同志以不良影响。中央那时还有一个通告，谓蒋桂战争不一定会爆发。但从此以后，中央的估量和指示，大体上说来就都是对的了。对于那个估量不适当的通告，中央已发了一个通告去更正。对于红军的这一封信，虽然没有更正，但是后来的指示，就没有那些悲观的论调了，对于红军行动的主张也和我们的主张一致了。但是中央那个信给一部分同志的不良影响是仍然存在的。因此，我觉得就在现时仍有对此问题加以解释的必要。</p>
+      <p class="b-en">The spirit of the Central Committee's February letter was poor, and it exerted a bad influence on some comrades in the 4th Army Party. There was also a Central Committee circular stating the Chiang–Gui war might not break out. But thereafter the Central Committee's estimates and directives were largely correct. It issued another circular correcting that improper estimate. This letter about the Red Army was not formally corrected, but later directives carried no such pessimistic talk and agreed with our line on Red Army action. Yet the bad influence of that Central letter on some comrades persisted; hence I feel it still necessary to explain the question now.</p>
+      <p class="b-fr">L'esprit de la lettre de février du Comité central était mauvais, et elle exerça une mauvaise influence sur certains camarades du Parti de la IVe Armée. Il y eut aussi une circulaire centrale estimant que la guerre Chiang-Gui n'éclaterait peut-être pas. Mais par la suite, les appréciations et directives du Comité central furent généralement correctes. Il publia une autre circulaire corrigeant cette appréciation inadéquate. Cette lettre sur l'Armée rouge ne fut pas formellement corrigée, mais les directives ultérieures ne portèrent plus ces propos pessimistes et concordèrent avec notre ligne sur l'action de l'Armée rouge. Pourtant la mauvaise influence de cette lettre centrale sur certains camarades persistait ; je juge donc nécessaire d'expliquer encore la question aujourd'hui.</p>
+      <p>关于一年争取江西的计划，也是去年四月前委向中央提出的，后来又在于都有一次决定。当时指出的理由，见之于给中央信上的，如下：</p>
+      <p class="b-en">The plan to win Jiangxi within a year was also put to the Central Committee by the Front Committee last April, and later decided at Yudu. The reasons given then appear in the letter to the Central Committee, as follows:</p>
+      <p class="b-fr">Le plan de conquérir le Jiangxi en un an fut aussi présenté au Comité central par le Comité d'avant-garde en avril de l'année précédente, puis décidé à Yudu. Les raisons exposées alors figurent dans la lettre au Comité central, ainsi :</p>
+      <p class="quote">“蒋桂部队在九江一带彼此逼近，大战爆发即在眼前。群众斗争的恢复，加上反动统治内部矛盾的扩大，使革命高潮可能快要到来。在这种局面之下来布置工作，我们觉得南方数省中广东湖南两省买办地主的军力太大，湖南则更因党的盲动主义的错误，党内党外群众几乎尽失。闽赣浙三省则另成一种形势。第一，三省敌人军力最弱。浙江只有蒋伯诚的少数省防军。福建五部虽有十四团，但郭旅已被击破；陈卢两部均土匪军，战斗力甚低；陆战队两旅在沿海从前并未打过仗，战斗力必不大；只有张贞比较能打，但据福建省委分析，张亦只有两个团战力较强。且福建现在完全是混乱状态，不统一。江西朱培德、熊式辉两部共有十六团，比闽浙军力为强，然比起湖南来就差得多。第二，三省的盲动主义错误比较少。除浙江情况我们不大明了外，江西福建两省党和群众的基础，都比湖南好些。以江西论，赣北之德安、修水、铜鼓尚有相当基础；赣西宁冈、永新、莲花、遂川，党和赤卫队的势力是依然存在的；赣南的希望更大，吉安、永丰、兴国等县的红军第二第四团有日益发展之势；方志敏的红军并未消灭。这样就造成了向南昌包围的形势。我们建议中央，在国民党军阀长期战争期间，我们要和蒋桂两派争取江西，同时兼及闽西、浙西。在三省扩大红军的数量，造成群众的割据，以一年为期完成此计划。”</p>
+      <p class="b-en quote">Chiang and Gui forces are closing in near Jiujiang; a major battle is imminent. The recovery of mass struggle, together with widening internal contradictions of the reactionary rule, makes a revolutionary high tide possibly near. Working from this situation, among the southern provinces we feel the comprador-landlord military strength of Guangdong and Hunan is too great, and Hunan has nearly lost its masses inside and outside the Party through the Party's adventurist errors. Fujian, Jiangxi and Zhejiang form another situation. First, enemy military strength in these three provinces is weakest. Zhejiang has only a small provincial defense force under Jiang Bosheng. Fujian has five formations totaling fourteen regiments, but the Guo brigade has been broken; the Chen and Lu forces are bandit troops with low fighting capacity; two marine brigades along the coast have never fought and are unlikely to fight well; only Zhang Zhen is comparatively capable, yet according to the Fujian Provincial Committee he has only two stronger regiments. Fujian is now wholly chaotic and divided. The Zhu Peide and Xiong Shihui forces in Jiangxi total sixteen regiments, stronger than Fujian and Zhejiang but far weaker than Hunan. Second, adventurist errors are fewer in these three provinces. Apart from Zhejiang, whose situation we know little, the Party and mass foundations in Jiangxi and Fujian are better than in Hunan. In Jiangxi, De'an, Xiushui and Tonggu in the north still have a certain foundation; in the west, Ninggang, Yongxin, Lianhua and Suichuan retain Party and guard forces; the south holds greater promise, with the 2nd and 4th Red Army regiments around Ji'an, Yongfeng and Xingguo growing daily; Fang Zhimin's Red Army has not been eliminated. This creates a position encircling Nanchang. We propose to the Central Committee that, during the prolonged war among Kuomintang warlords, we contend with the Chiang and Gui factions for Jiangxi, while also covering western Fujian and western Zhejiang; expand Red Army strength in the three provinces, create mass enclaves, and complete this plan within one year.</p>
+      <p class="b-fr quote">Les forces Chiang et Gui se rapprochent près de Jiujiang ; une grande bataille est imminente. La reprise de la lutte des masses, jointe à l'élargissement des contradictions internes du pouvoir réactionnaire, rend possible une haute vague proche. Dans cette situation, parmi les provinces du Sud, la force militaire comprador-propriétaire du Guangdong et du Hunan est trop grande, et le Hunan a presque perdu ses masses, dans et hors du Parti, par les erreurs aventuristes du Parti. Le Fujian, le Jiangxi et le Zhejiang forment une autre situation. Premièrement, la force militaire ennemie y est la plus faible. Le Zhejiang n'a qu'une faible garde provinciale sous Jiang Bosheng. Le Fujian compte cinq formations de quatorze régiments, mais la brigade Guo a été détruite ; les forces Chen et Lu sont des troupes de bandits, à faible capacité combattante ; deux brigades de marine sur la côte n'ont jamais combattu et ne combattraient guère bien ; seul Zhang Zhen est relativement capable, mais selon le comité provincial du Fujian, il ne dispose que de deux régiments forts. Le Fujian est aujourd'hui entièrement chaotique et divisé. Les forces Zhu Peide et Xiong Shihui du Jiangxi totalisent seize régiments, plus fortes que celles du Fujian et du Zhejiang, mais bien faibles devant le Hunan. Deuxièmement, les erreurs aventuristes sont moindres dans ces trois provinces. Sauf le Zhejiang, dont nous connaissons peu la situation, les fondements du Parti et des masses au Jiangxi et au Fujian sont meilleurs qu'au Hunan. Au Jiangxi, De'an, Xiushui et Tonggu du Nord gardent un certain fondement ; à l'Ouest, Ninggang, Yongxin, Lianhua et Suichuan conservent le Parti et les gardes ; le Sud offre plus d'espoir, avec les 2e et 4e régiments rouges autour de Ji'an, Yongfeng et Xingguo croissant chaque jour ; l'Armée rouge de Fang Zhimin n'a pas été éliminée. Cela crée une position encerclant Nanchang. Nous proposons au Comité central que, pendant la guerre prolongée des warlords du Kuomintang, nous disputions aux factions Chiang et Gui le Jiangxi, en couvrant aussi l'Ouest du Fujian et l'Ouest du Zhejiang ; étendions la force de l'Armée rouge dans les trois provinces, créions des enclaves de masse, et accomplissions ce plan en un an.</p>
+      <p>上面争取江西的话，不对的是规定一年为期。至于争取江西，除开江西的本身条件之外，还包含有全国革命高潮快要到来的条件。因为如果不相信革命高潮快要到来，便决不能得到一年争取江西的结论。那个建议的缺点就是不该规定为一年，因此，影响到革命高潮快要到来的所谓“快要”，也不免伴上了一些急躁性。至于江西的主观客观条件是很值得注意的。除主观条件如给中央信上所说外，客观条件现在可以明白指出的有三点：一是江西的经济主要是封建的经济，商业资产阶级势力较小，而地主的武装在南方各省中又比哪一省都弱。二是江西没有本省的军队，向来都是外省军队来此驻防。外来军队“剿共”“剿匪”，情形不熟，又远非本省军队那样关系切身，往往不很热心。三是距离帝国主义的影响比较远一点，不比广东接近香港，差不多什么都受英国的支配。我们懂得了这三点，就可以解释为什么江西的农村起义比哪一省都要普遍，红军游击队比哪一省都要多了。</p>
+      <p class="b-en">What was wrong in the case for winning Jiangxi was fixing a one-year term. Beyond Jiangxi's own conditions, winning Jiangxi also presupposes that a nationwide revolutionary high tide is near; without believing it near, the conclusion to win Jiangxi within a year could never follow. The proposal's defect was not setting one year, which lent some impatience to the so-called near of the coming high tide. Jiangxi's subjective and objective conditions are noteworthy. Besides the subjective conditions noted in the letter to the Central Committee, three objective conditions can be stated now: first, Jiangxi's economy is mainly feudal; its commercial bourgeoisie is weak, and landlord armed forces are weaker than in any other southern province. Second, Jiangxi has no provincial army; garrison troops always come from other provinces. Outside troops, unfamiliar with the area and without the local stake, are often half-hearted in suppressing communists and bandits. Third, it lies somewhat farther from imperialist influence, unlike Guangdong near Hong Kong, where nearly everything is under British sway. Understanding these three points explains why rural uprisings in Jiangxi are more widespread and Red guerrillas more numerous than in any other province.</p>
+      <p class="b-fr">Ce qui était erroné dans l'argumentation pour conquérir le Jiangxi fut de fixer un terme d'un an. Au-delà des conditions propres au Jiangxi, la conquête présuppose aussi qu'une haute vague révolutionnaire nationale est proche ; sans croire à cette proximité, la conclusion de conquérir le Jiangxi en un an ne pouvait suivre. Le défaut de la proposition fut de ne pas fixer un an, ce qui imprima une certaine hâte au proche de la haute vague à venir. Les conditions subjectives et objectives du Jiangxi méritent attention. Outre les conditions subjectives de la lettre au Comité central, trois conditions objectives peuvent être énoncées : premièrement, l'économie du Jiangxi est surtout féodale ; sa bourgeoisie commerciale est faible, et les armements des propriétaires y sont plus faibles que dans toute autre province du Sud. Deuxièmement, le Jiangxi n'a pas d'armée provinciale ; les troupes de garnison viennent toujours d'autres provinces. Les troupes étrangères, peu familières du lieu et sans enjeu local, font souvent demi-coeur pour réprimer communistes et bandits. Troisièmement, il est un peu plus éloigné de l'influence impérialiste, contrairement au Guangdong proche de Hong Kong, où presque tout dépend de la Grande-Bretagne. Comprendre ces trois points explique pourquoi les soulèvements ruraux y sont plus étendus et les guérillas rouges plus nombreuses que dans toute autre province.</p>
+      <p>所谓革命高潮快要到来的“快要”二字作何解释，这点是许多同志的共同的问题。马克思主义者不是算命先生，未来的发展和变化，只应该也只能说出个大的方向，不应该也不可能机械地规定时日。但我所说的中国革命高潮快要到来，决不是如有些人所谓“有到来之可能”那样完全没有行动意义的、可望而不可即的一种空的东西。它是站在海岸遥望海中已经看得见桅杆尖头了的一只航船，它是立于高山之巅远看东方已见光芒四射喷薄欲出的一轮朝日，它是躁动于母腹中的快要成熟了的一个婴儿。</p>
+      <p class="b-en">What does near mean in the coming revolutionary high tide — a question shared by many comrades. Marxists are not fortune-tellers; future development and changes should and can be stated only as a general direction, not mechanically scheduled in days and dates. But the high tide I speak of as near is not, as some say, an empty thing with no action meaning, visible from afar but unattainable. It is a ship already visible from the shore, its masthead in sight on the sea; it is a morning sun seen from a mountaintop, rays already bursting over the eastern horizon; it is an infant stirring in the womb, nearly mature.</p>
+      <p class="b-fr">Que signifie le proche de la haute vague révolutionnaire à venir — question commune à beaucoup de camarades. Les marxistes ne sont pas devins : le développement et les changements futurs ne doivent et ne peuvent être énoncés que comme une orientation générale, non fixés mécaniquement en jours et dates. Mais la haute vague dont je dis qu'elle est proche n'est pas, comme certains le prétendent, une chose vide de sens pratique, visible de loin mais inaccessible. C'est un navire déjà visible du rivage, dont on voit la pointe du mât sur la mer ; c'est un soleil levant vu du sommet d'une montagne, dont les rayons éclatent déjà à l'horizon oriental ; c'est un enfant remuant dans le sein maternel, presque mature.</p>
+
+      <div class="notes">
+        <p>〔1〕方志敏（1899—1935），江西弋阳人，赣东北革命根据地和红军第十军主要创建人，1935年在南昌牺牲。</p>
+        <p>〔2〕赤卫队是革命根据地中不脱离生产的群众武装组织。</p>
+        <p>〔3〕这里所说的“革命的主观力量”，指有组织的革命力量。</p>
+        <p>〔4〕五卅运动，1925年5月30日爆发于上海的反帝爱国运动，后扩展为全国规模的群众运动。</p>
+        <p>〔5〕鲁涤平，1928年时任国民党湖南省政府主席。</p>
+        <p>〔6〕蒋桂战争，指1929年三四月间蒋介石与广西军阀李宗仁、白崇禧之间的战争。</p>
+        <p>〔7〕“会剿”，指1928年底至1929年初湘赣两省国民党军队对井冈山根据地发动的第三次联合进攻。</p>
+        <p>〔8〕指中共中央1929年2月7日给红军第四军前敌委员会的信。</p>
+        <p>〔9〕指湘赣两省国民党军队对井冈山根据地的第三次“会剿”。</p>
+        <p>〔10〕屠杀主义，指反革命势力对付革命人民的血腥屠杀手段。</p>
+        <p>〔11〕中国共产党第六次全国代表大会，1928年6月至7月在莫斯科举行。</p>
+        <p>〔12〕指福建西部长汀、龙岩、永定、上杭等县的工农民主政权，1929年红四军主力离开井冈山入闽时开辟。</p>
+        <p>〔13〕“固定区域的割据”，指工农红军建立比较巩固的革命根据地。</p>
+        <p>〔14〕蒋伯诚，当时任国民党浙江省防军司令。〔15〕郭，指国民党福建省防军暂编第二混成旅旅长郭凤鸣。〔16〕陈卢，指福建土匪出身、后被收编的陈国辉、卢兴邦。〔17〕张贞，当时任国民党军暂编第一师师长。〔18〕朱培德，当时任国民党江西省政府主席。〔19〕熊式辉，当时任国民党江西省政府委员、第五师师长。</p>
+        <p>附记：这是毛泽东给林彪的一封信，为答复林彪散发的一封对红军前途如何估计的征求意见的信。1948年公开发表时应林彪要求未提其姓名，收入《毛泽东选集》第一卷时改题《星星之火，可以燎原》，指名批评之处作了删改。</p>
+      </div>
+
+      <svg class="scene-svg" viewBox="0 0 900 220" role="img" aria-label="航船与朝日矢量图">
+        <rect x="0" y="0" width="900" height="220" fill="#eceae1"/>
+        <!-- 朝日 -->
+        <circle cx="620" cy="110" r="42" fill="#a2402f" opacity=".85"/>
+        <g stroke="#a2402f" stroke-width="1.4" opacity=".5">
+          <line x1="620" y1="50" x2="620" y2="34"/><line x1="660" y1="64" x2="672" y2="52"/>
+          <line x1="678" y1="100" x2="694" y2="100"/><line x1="660" y1="136" x2="672" y2="148"/>
+          <line x1="580" y1="64" x2="568" y2="52"/><line x1="562" y1="100" x2="546" y2="100"/>
+        </g>
+        <!-- 海面 -->
+        <path d="M0 150 Q225 140 450 150 T900 148 V220 H0 Z" fill="#bfcfd2"/>
+        <g stroke="#7d8a84" stroke-width="1.2" fill="none" opacity=".6">
+          <path d="M80 170 q30 -6 60 0 q30 6 60 0"/>
+          <path d="M500 180 q30 -6 60 0 q30 6 60 0"/>
+          <path d="M200 195 q30 -6 60 0 q30 6 60 0"/>
+        </g>
+        <!-- 航船 -->
+        <g transform="translate(260,118)">
+          <path d="M0 32 L90 32 L78 50 L12 50 Z" fill="#2c2a27"/>
+          <line x1="45" y1="32" x2="45" y2="-18" stroke="#2c2a27" stroke-width="2"/>
+          <path d="M45 -16 L45 28 L18 28 Z" fill="#555"/>
+          <path d="M47 -10 L47 28 L74 28 Z" fill="#7a6e5d"/>
+        </g>
+        <text x="450" y="208" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="14" fill="#6d7a74">看得见桅杆尖头的航船 · 喷薄欲出的朝日</text>
+      </svg>
+      <p class="fig-cap">图二：信末三意象中的航船与朝日</p>
+    </div>
+  </section>
+
+  <!-- ===== 四、写作背景 ===== -->
+  <section class="sec" id="background">
+    <div class="sec-head"><span class="sec-no">肆</span><h2>写作背景：国内处境</h2></div>
+    <p class="sec-note b-zh">这封信不是在顺境中写成的，而是在敌我力量悬殊、队伍内部疑虑丛生的时刻作出的判断。</p>
+    <p class="sec-note b-en">This letter was written not in favorable circumstances, but as a judgment formed when the balance of forces was starkly unequal and doubts ran through the ranks.</p>
+    <p class="sec-note b-fr">Cette lettre ne fut pas écrite dans la prospérité, mais au moment où les forces étaient inégales et les doutes nombreux dans les rangs.</p>
+        <ul class="timeline">
+      <li>
+        <p class="t-zh b-zh"><b>1927年大革命失败后</b>，国民党实行白色恐怖，城市中的工人运动接连受挫，革命一度转入低潮。</p>
+        <p class="t-zh b-en"><span class="lang-tag">EN</span>After the failure of the Great Revolution in 1927, the Kuomintang imposed white terror; urban workers' movements suffered repeated setbacks, and the revolution temporarily receded.</p>
+        <p class="t-zh b-fr"><span class="lang-tag">FR</span>Après l'échec de la Grande Révolution de 1927, le Kuomintang instaura la terreur blanche ; les mouvements ouvriers urbains subirent des revers répétés et la révolution recula temporairement.</p>
+              </li>
+      <li>
+        <p class="t-zh b-zh"><b>1927年秋收起义后</b>，部队转向农村，在井冈山建立根据地；1928年朱毛两部会师，红四军成立。</p>
+        <p class="t-zh b-en"><span class="lang-tag">EN</span>After the Autumn Harvest Uprising in 1927, the forces turned to the countryside and established a base in the Jinggang Mountains; in 1928 the Zhu and Mao forces joined and the 4th Red Army was formed.</p>
+        <p class="t-zh b-fr"><span class="lang-tag">FR</span>Après l'insurrection de la Récolte d'automne de 1927, les troupes se tournèrent vers la campagne et établirent une base dans les monts Jinggang ; en 1928, les forces de Zhu et de Mao fusionnèrent, donnant naissance à la IVe Armée rouge.</p>
+              </li>
+      <li>
+        <p class="t-zh b-zh"><b>1929年古田会议</b>确立了思想建党、政治建军的原则；但敌军接连"会剿"，根据地物资匮乏，环境艰苦。</p>
+        <p class="t-zh b-en"><span class="lang-tag">EN</span>The Gutian Conference of 1929 laid down principles of building the Party ideologically and the army politically. Yet enemy forces mounted repeated joint encirclement campaigns, and base areas suffered shortages and harsh conditions.</p>
+        <p class="t-zh b-fr"><span class="lang-tag">FR</span>La conférence de Gutian de 1929 posa les principes d'un Parti bâti sur l'idéologie et d'une armée forgée politiquement. Mais les ennemis multiplièrent les campagnes d'encerclement conjoint, et les bases manquaient de tout dans des conditions rudes.</p>
+              </li>
+      <li>
+        <p class="t-zh b-zh"><b>悲观情绪的代表疑问</b>是"红旗到底打得多久"。林彪在1930年元旦来信中，主张大敌当前分散游击、各自找出路，对根据地建设和革命前途信心不足。</p>
+        <p class="t-zh b-en"><span class="lang-tag">EN</span>The representative doubt was "how long can the red banner keep flying?" In his New Year letter of 1930, Lin Biao favored dispersing into roving guerrilla groups to seek separate ways out, with little confidence in base-area construction or the revolutionary future.</p>
+        <p class="t-zh b-fr"><span class="lang-tag">FR</span>Le doute représentatif était : « combien de temps le drapeau rouge flottera-t-il ? » Dans sa lettre du Nouvel An 1930, Lin Biao préconisait de disperser les forces en guérillas mobiles cherchant chacune son issue, sans grande confiance dans la construction des bases ni l'avenir révolutionnaire.</p>
+              </li>
+      <li>
+        <p class="t-zh b-zh"><b>这封复信要解决的问题</b>：悲观情绪从何而来？红色政权为什么能存在？力量应当如何积蓄、道路应当怎么走？</p>
+        <p class="t-zh b-en"><span class="lang-tag">EN</span>The reply set out to answer: where does pessimism come from? Why can red political power survive? How should forces be accumulated, and what road should be taken?</p>
+        <p class="t-zh b-fr"><span class="lang-tag">FR</span>La réponse cherchait à dire : d'où vient le pessimisme ? Pourquoi le pouvoir rouge peut-il subsister ? Comment accumuler les forces et suivre quelle voie ?</p>
+              </li>
+    </ul>
+
+    <svg class="scene-svg" viewBox="0 0 900 220" role="img" aria-label="井冈山星火矢量图">
+      <rect x="0" y="0" width="900" height="220" fill="#eceae1"/>
+      <path d="M0 180 L180 70 L360 180 Z" fill="#c8d1cb"/>
+      <path d="M260 180 L470 55 L680 180 Z" fill="#b1beb6"/>
+      <path d="M560 180 L740 90 L900 180 Z" fill="#c8d1cb"/>
+      <path d="M0 180 H900 V220 H0 Z" fill="#93a79c"/>
+      <!-- 红旗 -->
+      <line x1="470" y1="55" x2="470" y2="105" stroke="#555" stroke-width="2"/>
+      <path d="M470 58 L520 66 L470 78 Z" fill="#a2402f"/>
+      <!-- 星火 -->
+      <g transform="translate(300,160)">
+        <path d="M0 18 C-14 10 -12 -4 0 -18 C3 -8 10 -6 8 4 C11 2 12 8 8 14 C5 18 2 18 0 18 Z" fill="#a2402f"/>
+        <path d="M0 15 C-6 10 -5 2 1 -5 C4 1 6 4 4 9 C5 8 6 11 4 13 C2 15 1 15 0 15 Z" fill="#d47a2f"/>
+      </g>
+      <g stroke="#7d8a84" fill="none" stroke-width="1.4">
+        <path d="M640 60 q8 -8 16 0 q8 -8 16 0"/>
+        <path d="M700 80 q8 -8 16 0 q8 -8 16 0"/>
+      </g>
+      <text x="450" y="208" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="14" fill="#6d7a74">群山缝隙中的小块红色区域</text>
+    </svg>
+    <p class="fig-cap">图三：根据地白色政权包围中的红色割据示意</p>
+  </section>
+
+  <!-- ===== 四、当时的国际形势 ===== -->
+  <section class="sec" id="world">
+    <div class="sec-head"><span class="sec-no">伍</span><h2>一九三〇年前后的国际格局</h2></div>
+    <p class="sec-note b-zh">判断中国革命处境，不能只看国内军阀与国民党，还要放在当时主要工业国相互角力的世界格局中。</p>
+    <p class="sec-note b-en">Judging China's revolutionary situation required looking beyond domestic warlords and the Kuomintang to the competitive world order among the major industrial powers.</p>
+    <p class="sec-note b-fr"><span class="lang-tag">FR</span>Pour juger la situation révolutionnaire chinoise, il ne fallait pas se limiter aux seuls warlords et au Kuomintang, mais replacer le pays dans l'ordre mondial concurrentiel des grandes puissances industrielles.</p>
+    
+    <div class="cards">
+      <div class="card">
+        <h3>欧洲 Europe · Europe</h3>
+        <p class="b-zh">一战后的凡尔赛—华盛顿体系建立在对战败国的掠夺与对弱小民族的压迫之上。战胜国之间猜忌重重：英国力求维持海上霸权与殖民体系，法国试图最大限度削弱德国，德国则背负巨额赔款并滋生复仇情绪。战后经济恢复脆弱，殖民地与半殖民地的民族运动持续兴起。</p>
+        <p class="b-en">The post-war Versailles–Washington system rested on plunder of the defeated powers and oppression of weaker peoples. Among victors mistrust ran deep: Britain sought to preserve naval supremacy and its colonial order; France aimed to weaken Germany as much as possible; Germany bore heavy reparations and nurtured resentment. Recovery was fragile, and national movements rose across colonies and semi-colonies.</p>
+        <p class="b-fr">Le système de Versailles-Washington après la guerre reposait sur le pillage des vaincus et l'oppression des peuples faibles. Entre vainqueurs, la méfiance régnait : la Grande-Bretagne voulait préserver sa suprématie maritime et son système colonial ; la France cherchait à affaiblir l'Allemagne ; celle-ci supportait de lourdes réparations et nourrissait un ressentiment. La reprise était fragile et les mouvements nationaux montaient dans les colonies.</p>
+              </div>
+
+      <div class="card">
+        <h3>美国 United States · États-Unis</h3>
+        <p class="b-zh">1929年10月华尔街股市崩盘，资本主义世界经济大萧条由此发端。企业大批倒闭，失业人数飙升，银行破产，农业与工业同时陷入危机。贸易保护主义抬头，各国竞相采取"以邻为壑"的关税政策；美国国内则转向孤立主义，外部矛盾在危机压力下不断积累。</p>
+        <p class="b-en">The Wall Street crash of October 1929 triggered the Great Depression across the capitalist world. Businesses collapsed en masse, unemployment soared, banks failed, and agriculture and industry both fell into crisis. Protectionism rose; countries adopted beggar-thy-neighbor tariffs, while America turned inward toward isolationism, with external tensions accumulating under pressure.</p>
+        <p class="b-fr">La chute de la Bourse de Wall Street en octobre 1929 déclencha la Grande Dépression dans le monde capitaliste. Les faillites se multiplièrent, le chômage s'envola, les banques firent faillite, agriculture et industrie entrèrent en crise. Le protectionnisme monta, les pays adoptèrent des droits douaniers « chacun pour soi », tandis que les États-Unis se repliaient sur l'isolationnisme.</p>
+              </div>
+
+      <div class="card">
+        <h3>苏联 Soviet Union · URSS</h3>
+        <p class="b-zh">1928年起，苏联实施第一个五年计划，加速工业化并推进农业集体化，成为当时唯一与资本主义体系并行的社会主义力量。两种社会制度并存并相互对照；共产国际在各国工人运动与殖民地解放斗争中发挥影响，世界革命的理论与实践仍在探索之中。</p>
+        <p class="b-en">From 1928 the Soviet Union carried out its First Five-Year Plan, accelerating industrialization and agricultural collectivization, as the only socialist force running parallel to the capitalist system. The two social systems coexisted and were compared; the Comintern influenced workers' movements and colonial liberation struggles, while theory and practice of world revolution were still being explored.</p>
+        <p class="b-fr">À partir de 1928, l'URSS mit en œuvre son premier plan quinquennal, accélérant l'industrialisation et la collectivisation agricole, seule force socialiste parallèle au système capitaliste. Les deux systèmes coexistaient et se comparaient ; le Komintern influençait les mouvements ouvriers et les luttes de libération coloniale, tandis que la théorie et la pratique de la révolution mondiale restaient en exploration.</p>
+              </div>
+
+      <div class="card">
+        <h3>日本 Japan · Japon</h3>
+        <p class="b-zh">1927年日本内阁召开东方会议，确立先占领中国东北（满蒙）、再图全中国、进而称霸亚洲的扩张方针。军部内部法西斯团体相继出现，得到上层支持；经济危机冲击下，社会动荡加剧，对外扩张的倾向抬头。1931年九一八事变即将爆发，远东战争策源地正在形成。</p>
+        <p class="b-en">At the 1927 Eastern Conference, the Japanese cabinet set an expansionist line: first occupy China's Northeast (Manchuria and Mongolia), then all of China, and dominate Asia. Fascist groups arose within the military with upper-level backing. Under the economic crisis, social unrest grew and the drift toward external expansion strengthened; the 1931 Mukden Incident was approaching, and an Eastern war base was taking shape.</p>
+        <p class="b-fr">Lors de la Conférence de l'Est de 1927, le cabinet japonais fixa une ligne expansionniste : occuper d'abord le Nord-Est de la Chine (Mandchourie-Mongolie), puis toute la Chine, puis dominer l'Asie. Des groupes fascistes apparurent dans l'armée avec l'appui des hautes sphères. Sous la crise économique, l'agitation sociale grandit et la pente vers l'expansion externe s'accentua ; l'incident de 1931 approchait, et un foyer de guerre oriental se formait.</p>
+              </div>
+    </div>
+
+    <div class="minor">
+      <h3>当时的主要矛盾 · Principal contradictions · Contradictions principales</h3>
+      <p class="b-zh">① 帝国主义各国争夺市场、原料产地与殖民地的矛盾；② 战胜国与战败国之间的矛盾；③ 宗主国与殖民地、半殖民地人民之间的矛盾；④ 各国资产阶级与工人阶级之间的矛盾；⑤ 资本主义制度与社会主义制度并存对照形成的矛盾。毛泽东把中国定位为"许多帝国主义国家互相争夺的半殖民地"，正是从这组矛盾中看出：统治阶级内部的长期混战，会在农村和边缘地区留下力量薄弱的空隙。</p>
+      <p class="b-en">① Contradiction among imperialist powers over markets, raw materials and colonies; ② contradiction between victors and defeated powers; ③ contradiction between metropoles and colonial/semi-colonial peoples; ④ contradiction between bourgeoisie and working class within each country; ⑤ contradiction formed by coexistence and comparison between capitalist and socialist systems. Locating China as "a semi-colony contested among many imperialist powers", Mao saw from these contradictions that prolonged wars among ruling groups would leave weak gaps in the countryside and peripheral regions.</p>
+      <p class="b-fr">① Contradiction entre puissances impérialistes pour les marchés, matières premières et colonies ; ② entre vainqueurs et vaincus ; ③ entre métropoles et peuples coloniaux/semi-coloniaux ; ④ entre bourgeoisie et prolétariat dans chaque pays ; ⑤ entre systèmes capitaliste et socialiste coexistant et comparés. En présentant la Chine comme « semi-colonie disputée entre de nombreuses puissances », Mao vit que les guerres prolongées au sein des classes dirigeantes laisseraient des espaces faibles à la campagne et en périphérie.</p>
+          </div>
+
+    <svg class="scene-svg" viewBox="0 0 900 300" role="img" aria-label="列强争夺半殖民地示意图">
+      <rect x="0" y="0" width="900" height="300" fill="#eceae1"/>
+      <!-- 中心：中国 -->
+      <circle cx="450" cy="150" r="52" fill="#a2402f" opacity=".9"/>
+      <text x="450" y="148" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="17" fill="#fff">中国</text>
+      <text x="450" y="168" text-anchor="middle" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#f4d9d2">半殖民地</text>
+      <!-- 四方列强 -->
+      <g font-family="Noto Sans SC,sans-serif" font-size="13" fill="#2c2a27">
+        <rect x="70" y="30" width="170" height="58" rx="8" fill="#fffdf8" stroke="#dcd5c5"/>
+        <text x="155" y="55" text-anchor="middle">欧洲</text>
+        <text x="155" y="74" text-anchor="middle" font-size="10" fill="#7a6e5d">Europe · 凡尔赛体系</text>
+        <rect x="660" y="30" width="170" height="58" rx="8" fill="#fffdf8" stroke="#dcd5c5"/>
+        <text x="745" y="55" text-anchor="middle">美国</text>
+        <text x="745" y="74" text-anchor="middle" font-size="10" fill="#7a6e5d">U.S. · 大萧条</text>
+        <rect x="70" y="212" width="170" height="58" rx="8" fill="#fffdf8" stroke="#dcd5c5"/>
+        <text x="155" y="237" text-anchor="middle">苏联</text>
+        <text x="155" y="256" text-anchor="middle" font-size="10" fill="#7a6e5d">USSR · 一五计划</text>
+        <rect x="660" y="212" width="170" height="58" rx="8" fill="#fffdf8" stroke="#dcd5c5"/>
+        <text x="745" y="237" text-anchor="middle">日本</text>
+        <text x="745" y="256" text-anchor="middle" font-size="10" fill="#7a6e5d">Japan · 军部扩张</text>
+      </g>
+      <!-- 争夺虚线 -->
+      <g stroke="#a2402f" stroke-width="1.3" stroke-dasharray="6 4" fill="none" opacity=".7">
+        <line x1="240" y1="72" x2="405" y2="128"/>
+        <line x1="660" y1="72" x2="495" y2="128"/>
+        <line x1="240" y1="228" x2="405" y2="172"/>
+        <line x1="660" y1="228" x2="495" y2="172"/>
+      </g>
+      <text x="450" y="292" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="13" fill="#6d7a74">列强相互争夺，统治力量在缝隙与农村薄弱处留下空隙</text>
+    </svg>
+    <p class="fig-cap">图四：1930年前后主要工业国与中国的矛盾格局</p>
+  </section>
+
+  <!-- ===== 五、远见与乐观 ===== -->
+  <section class="sec" id="analysis">
+    <div class="sec-head"><span class="sec-no">陆</span><h2>远见卓识与革命乐观主义</h2></div>
+    <p class="sec-note b-zh">远见与乐观不是对立的两端：远见是看清矛盾结构的底子，乐观是支撑行动的动力。二者结合，既不盲目冒进，也不消极退缩；信念还需要在实践中接受检验与调整。</p>
+    <p class="sec-note b-en">Foresight and optimism are not opposites: foresight is the base for reading contradictions, optimism the motivation to act. Together they avoid both blind adventurism and passive retreat; conviction must still be tested and adjusted in practice.</p>
+    <p class="sec-note b-fr"><span class="lang-tag">FR</span>La vision et l'optimisme ne sont pas des opposés : la vision est la base pour lire les contradictions, l'optimisme la motivation d'agir. Combinés, ils évitent l'aventurisme aveugle comme le repli passif ; la conviction doit être éprouvée et ajustée dans la pratique.</p>
+    
+    <div class="duo">
+      <div class="col vision">
+        <h3>远见卓识 · Foresight · Vision</h3>
+        <ul>
+          <li class="b-zh"><b>看清基本国情</b>：识别出中国是多个帝国主义争夺的半殖民地，军阀长期混战正是统治体系裂缝的表现，根据地可以在裂缝中生存。</li>
+          <li class="b-en"><b>Reading the basic reality</b>: recognizing China as a semi-colony contested by several imperialist powers; prolonged warlord conflicts were signs of cracks in the ruling system, within which base areas could survive.</li>
+          <li class="b-fr"><b>Lire la réalité fondamentale</b> : identifier la Chine comme semi-colonie disputée par plusieurs puissances ; les guerres de warlords prolongées révélaient des fissures du système dominant, où des bases pouvaient subsister.</li>
+                    <li class="b-zh"><b>抓住农民与农村</b>：突破以城市为中心的暴动模式，提出农村包围城市的道路，把革命力量扎根在最广大、也最受压迫的群体之中。</li>
+          <li class="b-en"><b>Grasping peasants and countryside</b>: breaking through the urban-centered uprising model, proposing to encircle cities from the countryside, rooting revolutionary forces in the broadest and most oppressed group.</li>
+          <li class="b-fr"><b>Saisir paysans et campagne</b> : dépasser le modèle d'insurrection centrée sur les villes, proposer l'encerclement des villes depuis la campagne, enracinant les forces dans le groupe le plus large et le plus opprimé.</li>
+                    <li class="b-zh"><b>重视政权与根据地建设</b>：主张不是流动游击等待总起义，而是在小块阵地上建立政权、巩固扩大，把政治影响做扎实。</li>
+          <li class="b-en"><b>Valuing power and base-area building</b>: arguing not for roving guerrilla warfare waiting for a general uprising, but for establishing and consolidating power on small footholds to make political influence solid.</li>
+          <li class="b-fr"><b>Valoriser le pouvoir et les bases</b> : non une guérilla mobile en attendant l'insurrection générale, mais l'établissement et la consolidation du pouvoir sur de petits ancrages pour affermir l'influence politique.</li>
+                    <li class="b-zh"><b>从趋势判断必然性</b>：从矛盾的发展方向，判断被压迫群众的反抗与革命高潮终将到来，而不是只凭眼前兵力多寡下结论。</li>
+          <li class="b-en"><b>Judging inevitability from trends</b>: reading the direction of contradictions to judge that resistance of the oppressed and a revolutionary high tide would eventually arrive, rather than concluding only from present troop numbers.</li>
+          <li class="b-fr"><b>Juger l'inévitabilité d'après les tendances</b> : lire l'orientation des contradictions pour conclure que la résistance des opprimés et un sommet révolutionnaire viendraient, plutôt que de juger sur les seules forces actuelles.</li>
+                  </ul>
+      </div>
+
+      <div class="col optim">
+        <h3>革命乐观主义 · Revolutionary optimism · Optimisme révolutionnaire</h3>
+        <ul>
+          <li class="b-zh"><b>信念的表达</b>：航船、朝日、婴儿三个意象，是在艰难处境中对队伍的鼓舞，用可感的画面传递"高潮已可望见"的信心。</li>
+          <li class="b-en"><b>Expression of conviction</b>: the ship, rising sun and infant images heartened the ranks in hardship, conveying through vivid imagery the confidence that a high tide was already in sight.</li>
+          <li class="b-fr"><b>Expression de conviction</b> : le bateau, le soleil levant et l'enfant soutenaient les troupes dans l'adversité, transmettant par des images vives la confiance qu'un sommet était déjà en vue.</li>
+                    <li class="b-zh"><b>节奏估计偏快</b>：对高潮到来的速度、局部胜利的时间表，早期估计存在偏快的成分；具体进程比书信中的设想更长、更曲折，需要在实践中修正。</li>
+          <li class="b-en"><b>Timing estimates on the fast side</b>: early estimates of how soon the high tide would arrive, and the timetable for local victories, were somewhat optimistic; the actual course proved longer and more winding than envisaged, and had to be corrected in practice.</li>
+          <li class="b-fr"><b>Calendrier un peu hâtif</b> : les prévisions précoces sur la vitesse du sommet et le calendrier des victoires locales étaient un peu rapides ; le cours réel fut plus long et plus sinueux qu'imaginé, et dut être corrigé dans la pratique.</li>
+                    <li class="b-zh"><b>乐观以分析为底</b>：信中的乐观不是盲目冒进，而是在分析半殖民地矛盾、根据地条件之后给出的信念；它的作用是稳住士气，同时把艰苦的建设工作落到实处。</li>
+          <li class="b-en"><b>Optimism grounded in analysis</b>: this optimism was not blind adventurism; it was conviction reached after analyzing semi-colonial contradictions and base conditions. Its role was to steady morale while solid hard-building work continued on the ground.</li>
+          <li class="b-fr"><b>Optimisme fondé sur l'analyse</b> : cet optimisme n'était pas un aventurisme aveugle, mais une conviction atteinte après l'analyse des contradictions de la semi-colonie et des conditions des bases. Son rôle était de stabiliser le moral tout en poursuivant un travail de construction concret.</li>
+                    <li class="b-zh"><b>历史检验的分寸</b>：后来的实践验证了道路方向的正确性；而具体的形势判断、时间节点，只能在持续实践中不断校准，不能把信念当作现成结论照搬。</li>
+          <li class="b-en"><b>Measure of historical test</b>: later practice validated the correctness of the road's direction; concrete judgments of situation and timing could only be calibrated through continued practice — conviction must not be copied as a ready-made conclusion.</li>
+          <li class="b-fr"><b>Portée de l'épreuve historique</b> : la pratique ultérieure valida la justesse de la direction de la voie ; les jugements concrets de situation et de calendrier ne purent être calibrés que par la pratique continue, la foi ne devant pas être reprise comme conclusion toute faite.</li>
+                  </ul>
+      </div>
+    </div>
+
+    <svg class="scene-svg" viewBox="0 0 900 260" role="img" aria-label="农村包围城市示意图">
+      <rect x="0" y="0" width="900" height="260" fill="#eceae1"/>
+      <!-- 中心城市 -->
+      <rect x="390" y="95" width="120" height="70" rx="6" fill="#2c2a27"/>
+      <text x="450" y="128" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="16" fill="#f4f1ea">城市</text>
+      <text x="450" y="150" text-anchor="middle" font-family="Noto Sans SC,sans-serif" font-size="10" fill="#bbb">反动统治中心</text>
+      <!-- 周围农村根据地 -->
+      <g fill="#a2402f">
+        <circle cx="200" cy="70" r="10"/><circle cx="330" cy="45" r="10"/><circle cx="570" cy="45" r="10"/><circle cx="700" cy="70" r="10"/>
+        <circle cx="170" cy="150" r="10"/><circle cx="730" cy="150" r="10"/>
+        <circle cx="200" cy="210" r="10"/><circle cx="330" cy="225" r="10"/><circle cx="570" cy="225" r="10"/><circle cx="700" cy="210" r="10"/>
+      </g>
+      <g fill="#fff" font-family="Noto Sans SC,sans-serif" font-size="9" text-anchor="middle">
+        <text x="200" y="74">根据地</text><text x="330" y="49">根据地</text><text x="570" y="49">根据地</text><text x="700" y="74">根据地</text>
+        <text x="170" y="154">根据地</text><text x="730" y="154">根据地</text>
+      </g>
+      <!-- 向内箭头 -->
+      <g stroke="#7d8a84" stroke-width="1.4" fill="none" stroke-dasharray="5 4" opacity=".8">
+        <line x1="210" y1="78" x2="395" y2="110"/>
+        <line x1="335" y1="55" x2="410" y2="98"/>
+        <line x1="565" y1="55" x2="490" y2="98"/>
+        <line x1="690" y1="78" x2="505" y2="110"/>
+        <line x1="180" y1="150" x2="388" y2="130"/>
+        <line x1="720" y1="150" x2="512" y2="130"/>
+        <line x1="210" y1="202" x2="395" y2="152"/>
+        <line x1="690" y1="202" x2="505" y2="152"/>
+      </g>
+      <text x="450" y="250" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="13" fill="#6d7a74">农村根据地波浪式推进，包围孤立的城市据点</text>
+    </svg>
+    <p class="fig-cap">图五：农村包围城市、武装夺取政权的道路示意</p>
+  </section>
+
+  <!-- ===== 七、逆境借鉴 ===== -->
+  <section class="sec" id="lessons">
+    <div class="sec-head"><span class="sec-no">柒</span><h2>碰上类似逆境，如何借鉴</h2></div>
+    <ol class="lessons">
+      <li>
+        <p class="b-zh"><b>先辨矛盾，再谈情绪。</b>把困境拆成客观结构（外部约束、资源、竞争关系）与主观判断（恐慌、信心不足）两部分，先分析形势，再决定态度，不被一时的情绪带着走。</p>
+        <p class="b-en"><b>Analyze contradictions before feelings.</b> Split the predicament into objective structure (external constraints, resources, competitive relations) and subjective judgment (panic, low confidence). Read the situation first, then choose your stance, rather than being led by momentary emotion.</p>
+        <p class="b-fr"><b>Analyser les contradictions avant les sentiments.</b> Diviser la situation en structure objective (contraintes externes, ressources, rapports de concurrence) et jugement subjectif (panique, manque de confiance). Lire d'abord la situation, puis choisir son attitude, sans être entraîné par l'émotion du moment.</p>
+              </li>
+      <li>
+        <p class="b-zh"><b>守住自己的"根据地"。</b>在能力圈内选定一块能站稳的小阵地，做出可复用的成果、口碑与信用；比起四处流动寻找捷径，扎实的阵地更能承受风浪。</p>
+        <p class="b-en"><b>Hold your own "base area".</b> Within your circle of competence, choose a small foothold you can stand on firmly, and build reusable results, reputation and credibility. A solid position endures storms better than roaming around seeking shortcuts.</p>
+        <p class="b-fr"><b>Tenir sa propre « base ».</b> Dans son cercle de compétence, choisir un petit ancrage solide et y bâtir des résultats réutilisables, une réputation et une crédibilité. Une position ferme résiste mieux aux tempêtes qu'une recherche itinérante de raccourcis.</p>
+              </li>
+      <li>
+        <p class="b-zh"><b>承认弱小，但不自我设限。</b>星火确实微小，关键看燃料（可积累的资源与群众基础）和风（趋势与外部矛盾）；既不夸大眼前力量，也不因为现在小就否定成长空间。</p>
+        <p class="b-en"><b>Acknowledge weakness without self-limiting.</b> The spark is genuinely small; what matters is the fuel (accumulable resources and human base) and the wind (trends and external contradictions). Neither inflate present strength nor deny room to grow just because you start small.</p>
+        <p class="b-fr"><b>Reconnaître la faiblesse sans s'autolimiter.</b> L'étincelle est mince ; l'essentiel est le combustible (ressources accumulables, base humaine) et le vent (tendances, contradictions externes). Ni gonfler les forces actuelles, ni nier l'espace de croissance sous prétexte de petitesse.</p>
+              </li>
+      <li>
+        <p class="b-zh"><b>既算大势，也算节奏。</b>对长期方向保持信念，对时间表保留弹性；警惕两种极端——流寇式地放弃阵地，以及不顾实力、孤注一掷的冒进。</p>
+        <p class="b-en"><b>Read the big picture and the pace alike.</b> Keep conviction in the long-term direction while leaving flexibility in the timetable. Guard against two extremes: abandoning footholds like roving bands, and reckless all-in adventurism beyond your actual strength.</p>
+        <p class="b-fr"><b>Calculer la tendance et le rythme.</b> Garder la foi dans la direction à long terme tout en laissant au calendrier une marge de souplesse. Éviter deux excès : l'abandon des ancrages façon guérilla mobile, et l'aventurisme tout engagé au-delà de ses forces.</p>
+              </li>
+      <li>
+        <p class="b-zh"><b>团结身边的人，把处境变成共同目标。</b>逆境中的士气不是靠口号维持的，而是靠共同理解处境、共同承担任务；组织与共识，比个人一时的勇气更持久。</p>
+        <p class="b-en"><b>Unite those around you; turn the predicament into a shared goal.</b> Morale in adversity is not sustained by slogans alone, but by a shared understanding of the situation and shared tasks. Organization and consensus last longer than a burst of personal courage.</p>
+        <p class="b-fr"><b>Unir ceux qui vous entourent, transformer la situation en objectif commun.</b> Le moral dans l'adversité ne se soutient pas par des slogans, mais par une compréhension partagée et des tâches communes. L'organisation et le consensus durent plus qu'un élan individuel.</p>
+              </li>
+      <li>
+        <p class="b-zh"><b>留一个长期视野。</b>把当下的挫折放在更长的周期里看：多数逆境是周期的一段，而不是终点；对照历史与身边案例，判断自己处在萌芽、坚守还是转折的哪个阶段。</p>
+        <p class="b-en"><b>Keep a long-term view.</b> Place present setbacks within a longer cycle: most adversity is a phase, not an endpoint. Against history and nearby cases, judge whether you are at germination, holding on, or turning a corner.</p>
+        <p class="b-fr"><b>Garder une vision à long terme.</b> Replier les revers présents dans un cycle plus long : l'adversité est surtout une phase, non un terme. À la lumière de l'histoire et des cas proches, juger si l'on est au germe, dans la tenue, ou au tournant.</p>
+              </li>
+    </ol>
+  </section>
+
+  <!-- ===== 小游戏 1：分支抉择 ===== -->
+  <section class="game-section" id="game1">
+    <div class="game-header">
+      <div class="game-title-box">
+        <h2>🔥 小游戏一：逆境中的星火</h2>
+        <div class="game-title-en">Game 1: The Spark in Adversity — a branching choice</div>
+      </div>
+      <div class="game-lang-switch">
+        <button class="game-lang-btn active" onclick="setGame1Lang('zh-en',event)">中 / EN</button>
+      </div>
+    </div>
+    <div class="game-text" id="g1-text"></div>
+    <div class="game-options" id="g1-options"></div>
+    <div class="game-restart" id="g1-restart" style="display:none">
+      <button onclick="startGame1()">重新开始 / Restart</button>
+    </div>
+    <div class="game-tip b-zh">玩法：你带领一个小团队遭遇挫折，按自己的判断选择路径，看看不同选择会走向什么结局。</div>
+    <div class="game-tip b-en">Play: you lead a small team facing a setback; choose your path and see where each option ends.</div>
+  </section>
+
+  <!-- ===== 小游戏 2：远见 × 乐观 ===== -->
+  <section class="game-section" id="game2">
+    <div class="game-header">
+      <div class="game-title-box">
+        <h2>🧭 小游戏二：远见 × 乐观，缺一不可</h2>
+        <div class="game-title-en">Game 2: Foresight × Optimism — both are needed</div>
+      </div>
+      <div class="game-lang-switch">
+        <button class="game-lang-btn active" onclick="setGame2Lang('zh-en',event)">中 / EN</button>
+      </div>
+    </div>
+    <div class="game-tip b-zh">玩法：每道逆境情境中，选出同时具备“远见判断”与“乐观信念”的做法——既看清矛盾结构，又保持行动信心。</div>
+    <div class="game-tip b-en">How to play: in each adversity scenario, choose the option that combines foresight (reading the contradictions) with optimism (keeping confidence to act).</div>
+    <div class="quiz-progress" id="g2-progress"></div>
+    <div id="g2-body"></div>
+    <div class="game-restart" id="g2-restart" style="display:none">
+      <button onclick="startGame2()">再测一次 / Retry</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="b-zh">资料依据：《毛泽东选集》第一卷《星星之火，可以燎原》；中央党史和文献研究院、人民网党史频道相关公开资料。本页为学习导读，历史判断以权威党史文献为准。</p>
+    <p class="b-en">Sources: Selected Works of Mao Zedong, Vol. I; public materials from the Party History Institute and People's Daily Party History channel. This page is a study guide; authoritative Party history documents govern historical judgments.</p>
+    <p class="b-fr">Sources : Œuvres choisies de Mao Zedong, t. I ; documents publics de l'institut d'histoire du Parti et du canal historique du Quotidien du Peuple. Cette page est un guide d'étude ; les documents historiques faisant autorité prévalent.</p>
+      </footer>
+
+  <section class="reward">
+    <h2>赞赏支持</h2>
+    <p class="sub b-zh">若这份导读对你有帮助，欢迎扫码支持</p>
+    <p class="sub b-en">If this study guide helps you, you may scan the code to support</p>
+    <p class="sub b-fr">Si ce guide d'étude vous est utile, vous pouvez scanner le code pour soutenir</p>
+    <div class="code"><svg class="reward-svg" xmlns="http://www.w3.org/2000/svg" viewBox="62 45 542 542" preserveAspectRatio="xMidYMid meet"><rect width="684" height="611" fill="#ffffff"/><path fill="#141414" fill-rule="evenodd" d="M353,539 L352,540 L350,540 L350,541 L349,542 L349,545 L351,547 L355,547 L357,544 L356,541 Z M390,533 L388,535 L388,538 L390,540 L394,540 L396,537 L395,534 L394,533 Z M311,531 L309,534 L309,545 L311,547 L314,547 L315,546 L316,546 L316,544 L317,543 L317,537 L318,536 L318,535 L317,534 L317,532 L316,531 Z M349,522 L347,525 L348,528 L349,529 L354,529 L354,528 L355,527 L355,524 L353,522 Z M234,519 L232,521 L232,525 L233,526 L238,526 L239,525 L239,520 L238,519 Z M280,515 L277,515 L274,517 L274,520 L273,521 L273,523 L272,524 L272,527 L271,528 L271,531 L270,532 L270,539 L271,540 L276,540 L278,537 L278,535 L279,534 L279,530 L280,529 L280,527 L281,526 L281,523 L282,522 L282,517 Z M422,502 L421,503 L420,503 L418,505 L418,507 L419,508 L419,510 L420,511 L420,512 L423,517 L423,519 L424,520 L424,521 L425,522 L426,525 L427,526 L432,526 L434,523 L434,522 L433,521 L433,519 L432,518 L432,517 L431,516 L431,515 L428,510 L428,508 L427,507 L426,504 L425,503 Z M347,495 L345,497 L345,507 L346,508 L346,510 L347,511 L352,511 L353,510 L353,508 L354,507 L354,506 L353,505 L353,498 L351,495 Z M250,495 L248,495 L247,494 L246,495 L244,495 L244,496 L243,497 L243,499 L245,502 L249,502 L251,500 L251,497 L250,496 Z M209,492 L204,492 L201,495 L201,496 L199,498 L199,499 L198,500 L198,502 L197,503 L198,504 L198,505 L200,507 L202,507 L203,506 L204,506 L206,504 L206,503 L210,498 L210,493 Z M345,477 L344,478 L344,483 L347,485 L348,484 L350,484 L351,483 L351,478 L350,478 L349,477 Z M316,477 L314,479 L314,486 L313,487 L313,488 L314,489 L314,492 L315,493 L320,493 L321,492 L321,490 L322,489 L322,479 L320,477 Z M214,477 L213,478 L213,483 L214,484 L219,484 L220,483 L220,479 L218,477 Z M294,463 L290,463 L288,465 L288,467 L287,468 L287,471 L286,472 L286,474 L285,475 L285,478 L284,479 L284,481 L283,482 L283,485 L282,486 L282,489 L281,490 L281,494 L282,495 L282,496 L283,496 L284,497 L287,496 L289,494 L289,492 L290,491 L290,488 L291,487 L291,485 L292,484 L292,481 L293,480 L293,477 L294,476 L294,474 L295,473 L295,470 L296,469 L296,466 Z M344,459 L342,461 L342,464 L343,465 L343,466 L348,466 L350,463 L349,460 L348,459 Z M318,450 L317,451 L317,456 L318,457 L323,457 L324,456 L324,451 L323,450 Z M367,446 L365,448 L365,452 L366,453 L366,456 L367,457 L367,459 L369,462 L374,462 L374,461 L375,460 L375,455 L374,454 L374,451 L373,450 L373,448 L371,446 Z M394,445 L392,447 L392,448 L391,449 L392,450 L392,452 L393,453 L393,454 L395,457 L395,459 L396,460 L396,461 L397,462 L397,463 L398,464 L398,465 L399,466 L399,467 L400,468 L400,469 L403,474 L403,476 L406,478 L408,478 L409,477 L410,477 L410,476 L411,475 L411,472 L410,471 L410,470 L409,469 L409,468 L406,463 L406,461 L405,460 L405,459 L403,457 L403,455 L402,454 L402,453 L401,452 L401,451 L400,450 L399,447 L397,445 Z M144,442 L141,444 L141,448 L143,450 L146,450 L147,449 L148,449 L148,444 L147,443 Z M244,440 L240,440 L238,442 L238,443 L236,445 L236,446 L233,449 L233,450 L231,452 L231,453 L229,455 L229,456 L227,458 L227,459 L224,462 L224,463 L223,464 L223,468 L224,469 L225,469 L226,470 L228,470 L229,469 L230,469 L231,468 L231,467 L233,465 L233,464 L236,461 L236,460 L238,458 L238,457 L240,455 L240,454 L243,451 L243,450 L245,448 L245,447 L246,446 L246,442 Z M185,436 L184,437 L182,437 L181,438 L178,439 L176,441 L175,441 L172,444 L172,445 L170,447 L170,448 L169,449 L169,451 L168,452 L168,464 L169,465 L169,467 L170,468 L170,469 L172,471 L172,472 L173,473 L174,473 L175,474 L175,475 L176,475 L178,477 L179,477 L182,479 L184,479 L185,480 L194,480 L195,479 L197,479 L198,478 L199,478 L200,477 L203,476 L207,472 L207,471 L209,469 L209,468 L210,467 L210,465 L211,464 L211,452 L210,451 L210,449 L209,448 L209,447 L207,445 L207,444 L203,440 L202,440 L200,438 L198,438 L197,437 L195,437 L194,436 Z M185,443 L194,443 L195,444 L198,445 L203,450 L203,451 L204,452 L204,454 L205,455 L205,461 L204,462 L204,464 L202,466 L202,467 L198,471 L197,471 L194,473 L185,473 L184,472 L181,471 L176,466 L176,465 L175,464 L175,462 L174,461 L174,455 L175,454 L175,452 L176,451 L176,450 L181,445 L182,445 Z M188,454 L186,456 L186,460 L188,462 L190,462 L193,460 L193,455 L192,455 L191,454 Z M416,433 L414,435 L414,438 L415,439 L415,440 L417,442 L417,443 L419,445 L419,446 L422,448 L423,448 L424,447 L426,447 L426,446 L427,445 L427,442 L426,441 L426,440 L420,433 Z M383,420 L382,421 L381,421 L379,423 L379,425 L380,426 L380,427 L381,428 L381,429 L382,430 L382,431 L383,432 L384,435 L386,437 L389,437 L390,436 L391,436 L391,430 L389,427 L389,425 L388,424 L387,421 L386,420 Z M360,420 L358,422 L358,427 L359,428 L359,430 L360,431 L360,433 L361,434 L361,435 L362,435 L363,436 L365,436 L366,435 L367,435 L367,434 L368,433 L368,429 L367,428 L367,425 L366,424 L366,422 L364,420 Z M340,420 L338,422 L338,427 L339,428 L339,440 L340,441 L340,446 L341,447 L341,448 L342,448 L343,449 L345,449 L348,447 L348,437 L347,436 L347,426 L346,425 L346,422 L344,420 Z M324,420 L321,420 L319,422 L319,431 L318,432 L318,436 L319,437 L319,438 L322,440 L323,439 L325,439 L326,438 L326,434 L327,433 L327,423 L326,422 L326,421 L325,421 Z M304,420 L301,420 L299,423 L299,426 L298,427 L298,430 L297,431 L297,433 L296,434 L296,437 L295,438 L295,441 L294,442 L294,445 L293,446 L293,452 L294,453 L299,453 L301,451 L301,448 L302,447 L302,445 L303,444 L303,440 L304,439 L304,437 L305,436 L305,433 L306,432 L306,429 L307,428 L307,423 Z M282,420 L279,420 L279,421 L276,426 L276,428 L275,429 L275,430 L274,431 L274,432 L273,433 L273,434 L270,439 L270,441 L268,443 L268,445 L267,446 L267,447 L266,448 L266,449 L263,454 L263,460 L264,461 L269,461 L270,460 L270,459 L273,454 L273,452 L274,451 L274,450 L275,449 L275,448 L276,447 L276,446 L279,441 L279,439 L280,438 L280,437 L281,436 L281,435 L282,434 L282,433 L283,432 L283,431 L286,426 L286,424 L285,423 L285,422 Z M260,418 L256,418 L250,425 L250,426 L249,427 L249,431 L251,433 L254,433 L258,429 L258,428 L261,425 L261,424 L262,423 L262,420 Z M539,408 L537,410 L537,414 L538,415 L541,416 L544,414 L544,409 L543,409 L542,408 Z M127,408 L123,408 L121,410 L121,413 L122,414 L122,415 L125,416 L128,414 L129,411 Z M460,401 L458,403 L458,407 L460,409 L463,409 L464,408 L465,408 L465,406 L466,405 L465,404 L465,402 L464,402 L463,401 Z M207,402 L206,402 L205,401 L203,401 L202,402 L200,402 L197,405 L196,405 L194,407 L193,407 L190,410 L189,410 L187,412 L186,412 L184,414 L183,414 L180,417 L179,417 L177,419 L176,419 L174,421 L173,421 L170,424 L169,424 L167,426 L166,426 L163,429 L163,433 L165,435 L168,435 L169,434 L172,433 L174,431 L175,431 L178,428 L179,428 L184,424 L185,424 L188,421 L189,421 L191,419 L192,419 L195,416 L196,416 L198,414 L199,414 L201,412 L202,412 L205,409 L206,409 L207,408 Z M514,397 L512,400 L513,401 L513,403 L514,404 L519,404 L519,403 L520,402 L520,399 L519,398 L519,397 Z M169,390 L168,390 L167,389 L163,389 L162,390 L161,390 L160,391 L159,391 L154,394 L152,394 L150,396 L148,396 L146,398 L146,399 L145,400 L146,403 L147,404 L152,404 L153,403 L154,403 L155,402 L156,402 L161,399 L163,399 L164,398 L167,397 L169,395 Z M436,388 L436,391 L437,392 L437,393 L438,393 L441,396 L442,396 L444,398 L445,398 L446,399 L448,399 L449,398 L450,398 L450,397 L451,396 L451,394 L450,393 L450,392 L448,390 L447,390 L444,387 L443,387 L442,386 L438,386 Z M475,377 L472,379 L472,383 L474,385 L477,385 L479,383 L479,379 L477,377 Z M553,370 L551,372 L551,376 L552,377 L555,378 L558,376 L558,372 L556,370 Z M210,371 L209,370 L203,370 L201,372 L199,372 L198,373 L197,373 L192,376 L190,376 L187,378 L187,379 L186,380 L186,383 L188,385 L192,385 L193,384 L194,384 L195,383 L196,383 L201,380 L203,380 L204,379 L205,379 L210,376 Z M225,362 L221,362 L219,364 L219,368 L220,369 L223,370 L226,368 L226,363 Z M439,363 L439,364 L438,365 L438,367 L439,368 L439,369 L440,369 L441,370 L443,370 L445,372 L447,372 L448,373 L449,373 L450,374 L451,374 L456,377 L462,377 L462,376 L463,375 L463,372 L460,369 L458,369 L457,368 L456,368 L454,366 L452,366 L451,365 L450,365 L449,364 L448,364 L443,361 L442,361 Z M499,358 L499,363 L500,363 L503,365 L506,365 L507,366 L509,366 L510,367 L513,367 L514,368 L517,368 L518,369 L521,369 L522,370 L524,370 L525,371 L528,371 L529,372 L532,372 L533,373 L539,373 L541,370 L541,368 L538,365 L535,365 L534,364 L531,364 L530,363 L528,363 L527,362 L525,362 L524,361 L521,361 L520,360 L517,360 L516,359 L513,359 L512,358 L509,358 L508,357 L506,357 L505,356 L501,356 Z M176,358 L175,357 L175,355 L174,355 L173,354 L169,354 L168,355 L166,355 L165,356 L161,356 L160,357 L158,357 L157,358 L154,358 L153,359 L150,359 L149,360 L146,360 L145,361 L142,361 L141,362 L139,362 L138,363 L136,363 L135,364 L131,364 L130,365 L127,365 L126,366 L123,366 L122,367 L120,367 L119,368 L115,368 L114,369 L112,369 L111,370 L109,370 L107,373 L107,375 L108,376 L108,377 L109,377 L110,378 L113,378 L114,377 L117,377 L118,376 L121,376 L122,375 L125,375 L126,374 L128,374 L129,373 L133,373 L134,372 L137,372 L138,371 L140,371 L141,370 L144,370 L145,369 L148,369 L149,368 L152,368 L153,367 L155,367 L156,366 L159,366 L160,365 L162,365 L163,364 L167,364 L168,363 L171,363 L172,362 L175,361 Z M464,348 L464,353 L466,355 L468,355 L469,356 L472,356 L473,357 L479,357 L479,356 L480,355 L480,352 L479,351 L479,350 L478,350 L477,349 L475,349 L474,348 L471,348 L470,347 L466,347 L465,348 Z M438,342 L438,345 L440,348 L442,348 L443,349 L446,349 L447,350 L451,350 L454,348 L454,345 L453,344 L453,343 L452,343 L451,342 L449,342 L448,341 L445,341 L444,340 L440,340 Z M226,341 L225,340 L221,340 L220,341 L217,341 L216,342 L213,342 L212,343 L209,343 L208,344 L206,344 L203,346 L203,351 L204,351 L205,352 L211,352 L212,351 L215,351 L216,350 L218,350 L219,349 L221,349 L222,348 L224,348 L226,346 Z M560,331 L559,332 L558,332 L558,334 L557,335 L558,336 L558,338 L559,338 L560,339 L562,339 L565,337 L565,333 L563,331 Z M100,335 L101,336 L101,337 L104,339 L110,339 L111,338 L115,338 L117,335 L117,332 L114,330 L107,330 L106,331 L103,331 L102,332 L101,332 L101,334 Z M127,333 L129,336 L131,336 L132,337 L133,336 L142,336 L143,335 L149,335 L150,334 L151,334 L152,333 L153,330 L151,327 L139,327 L138,328 L131,328 L130,329 L128,329 L128,331 L127,332 Z M486,327 L486,330 L487,331 L487,332 L489,332 L490,333 L499,333 L500,334 L511,334 L512,335 L521,335 L522,336 L536,336 L538,334 L538,330 L535,328 L527,328 L526,327 L513,327 L512,326 L503,326 L502,325 L492,325 L491,324 L490,325 L488,325 Z M470,323 L468,325 L468,329 L471,331 L473,331 L474,330 L475,330 L475,324 L474,324 L473,323 Z M181,329 L182,330 L182,331 L183,331 L184,332 L189,332 L190,331 L195,331 L197,329 L198,326 L197,325 L197,324 L196,324 L195,323 L187,323 L186,324 L183,324 L181,326 Z M438,323 L438,326 L440,328 L441,328 L442,329 L443,329 L444,328 L445,329 L455,329 L456,328 L457,328 L457,326 L458,325 L457,324 L457,323 L455,321 L447,321 L446,320 L440,320 Z M226,322 L225,321 L225,320 L220,320 L219,321 L211,321 L208,323 L208,327 L210,329 L222,329 L223,328 L225,328 L226,327 Z M484,299 L483,298 L472,298 L471,299 L458,299 L457,300 L448,300 L447,301 L440,301 L438,303 L438,306 L440,309 L449,309 L450,308 L463,308 L464,307 L473,307 L474,306 L481,306 L484,304 Z M190,300 L190,304 L191,305 L191,306 L193,306 L194,307 L202,307 L203,308 L215,308 L216,309 L224,309 L226,307 L226,302 L225,301 L218,301 L217,300 L208,300 L207,299 L196,299 L195,298 L194,299 L191,299 Z M538,295 L535,293 L528,293 L527,294 L518,294 L517,295 L515,295 L513,297 L513,301 L516,303 L519,303 L520,302 L531,302 L532,301 L536,301 L538,299 Z M127,296 L127,298 L128,299 L128,300 L129,300 L130,301 L134,301 L135,302 L147,302 L148,303 L157,303 L158,304 L169,304 L171,301 L171,300 L170,299 L170,297 L169,297 L168,296 L161,296 L160,295 L150,295 L149,294 L140,294 L139,293 L130,293 L129,294 L128,294 L128,295 Z M559,291 L557,294 L558,295 L558,297 L559,298 L563,298 L565,296 L565,293 L563,291 Z M102,291 L100,294 L101,297 L102,298 L107,298 L107,297 L108,296 L108,293 L106,291 Z M454,282 L453,281 L453,280 L451,280 L450,279 L449,279 L448,280 L445,280 L444,281 L441,281 L440,282 L439,282 L438,283 L438,286 L439,287 L439,288 L440,288 L441,289 L446,289 L447,288 L450,288 L451,287 L452,287 L454,284 Z M203,279 L203,283 L205,285 L207,285 L208,286 L210,286 L211,287 L214,287 L215,288 L218,288 L219,289 L224,289 L226,287 L226,282 L225,282 L224,281 L221,281 L220,280 L217,280 L216,279 L214,279 L213,278 L210,278 L209,277 L206,277 Z M188,272 L186,274 L185,277 L187,280 L191,280 L193,278 L193,275 L192,274 L192,273 L191,273 L190,272 Z M497,269 L496,268 L489,268 L488,269 L486,269 L485,270 L483,270 L481,272 L481,276 L483,278 L487,278 L488,277 L491,277 L492,276 L494,276 L497,274 Z M151,265 L151,269 L153,271 L155,271 L156,272 L159,272 L160,273 L163,273 L164,274 L167,274 L168,275 L174,275 L176,272 L176,271 L174,268 L173,268 L172,267 L170,267 L169,266 L166,266 L165,265 L162,265 L161,264 L159,264 L158,263 L153,263 Z M220,260 L220,261 L219,262 L219,265 L220,266 L220,267 L224,267 L226,265 L226,260 Z M532,260 L529,258 L527,258 L526,259 L523,259 L522,260 L519,260 L518,261 L515,261 L514,262 L512,262 L511,263 L509,263 L507,265 L507,269 L510,271 L513,271 L514,270 L517,270 L518,269 L521,269 L522,268 L525,268 L526,267 L528,267 L529,266 L530,266 L532,264 Z M558,253 L557,252 L550,252 L549,253 L546,253 L545,254 L544,254 L542,256 L542,260 L543,261 L551,261 L552,260 L555,260 L558,258 Z M205,252 L204,253 L203,253 L203,259 L204,259 L205,260 L207,260 L210,258 L210,254 L208,252 Z M107,254 L107,257 L110,260 L113,260 L114,261 L117,261 L118,262 L121,262 L122,263 L125,263 L126,264 L129,264 L130,265 L133,265 L134,266 L139,266 L141,263 L141,261 L140,260 L140,259 L139,259 L138,258 L136,258 L135,257 L132,257 L131,256 L128,256 L127,255 L124,255 L123,254 L120,254 L119,253 L116,253 L115,252 L108,252 L108,253 Z M471,250 L470,249 L468,249 L467,248 L466,248 L463,250 L461,250 L460,251 L459,251 L458,252 L457,252 L456,253 L455,253 L454,254 L453,254 L448,257 L446,257 L445,258 L444,258 L443,259 L442,259 L441,260 L438,261 L438,264 L442,268 L443,268 L444,267 L446,267 L448,265 L450,265 L451,264 L452,264 L453,263 L454,263 L455,262 L456,262 L461,259 L463,259 L464,258 L465,258 L466,257 L469,256 L471,254 Z M179,241 L179,242 L178,243 L178,246 L180,248 L183,249 L185,251 L186,251 L187,252 L192,252 L194,250 L194,247 L191,244 L190,244 L189,243 L188,243 L186,241 L184,241 L183,240 L182,240 L181,241 Z M507,229 L506,230 L505,230 L505,236 L506,236 L507,237 L509,237 L512,235 L512,231 L510,229 Z M146,226 L146,229 L145,230 L147,233 L149,233 L150,234 L151,234 L156,237 L158,237 L161,235 L161,231 L159,229 L158,229 L157,228 L156,228 L151,225 L148,225 L147,226 Z M459,221 L458,222 L458,226 L460,228 L464,228 L466,225 L465,224 L465,222 L464,221 Z M201,221 L201,222 L200,223 L200,226 L201,227 L201,228 L206,228 L207,227 L207,222 L206,221 Z M544,215 L543,214 L538,214 L537,215 L536,215 L535,216 L534,216 L533,217 L532,217 L527,220 L525,220 L524,221 L523,221 L521,223 L521,224 L520,225 L521,228 L522,229 L527,229 L528,228 L529,228 L530,227 L531,227 L532,226 L533,226 L538,223 L540,223 L541,222 L542,222 L544,220 Z M121,216 L121,219 L122,220 L122,221 L123,221 L124,222 L125,222 L130,225 L135,225 L137,222 L136,219 L134,217 L132,217 L127,214 L123,214 Z M475,210 L474,211 L473,211 L473,217 L474,217 L475,218 L477,218 L480,216 L480,212 L478,210 Z M489,200 L487,203 L487,205 L488,206 L488,207 L489,207 L490,208 L491,208 L492,207 L494,207 L494,206 L495,205 L495,202 L493,200 Z M441,200 L441,201 L440,202 L440,205 L442,207 L446,207 L448,204 L448,202 L446,200 Z M171,201 L171,206 L178,212 L179,212 L180,213 L183,213 L185,211 L185,206 L184,205 L183,205 L181,203 L180,203 L178,201 L177,201 L176,200 L173,200 L172,201 Z M411,197 L409,199 L409,202 L411,204 L415,204 L417,201 L417,199 L415,197 Z M390,193 L385,193 L384,194 L384,195 L382,198 L382,200 L379,205 L381,208 L387,208 L387,207 L388,206 L388,205 L391,200 L391,194 Z M275,193 L274,194 L274,199 L275,200 L275,201 L276,202 L276,203 L277,204 L278,207 L279,208 L283,208 L285,206 L285,202 L283,199 L283,197 L282,196 L281,193 Z M212,194 L212,195 L211,196 L211,198 L212,199 L212,200 L219,207 L224,207 L225,206 L225,201 L218,194 L217,194 L216,193 L214,193 L213,194 Z M341,190 L339,193 L339,201 L338,202 L338,206 L339,207 L339,208 L344,208 L345,207 L346,207 L346,204 L347,203 L347,192 L345,190 Z M246,189 L245,190 L244,190 L244,195 L245,196 L248,197 L251,195 L251,190 L250,190 L249,189 Z M518,180 L518,181 L517,182 L517,185 L519,187 L523,187 L525,184 L525,182 L523,180 Z M141,181 L141,185 L142,186 L142,187 L143,188 L146,189 L148,191 L149,191 L152,194 L153,194 L155,196 L156,196 L157,197 L161,197 L163,195 L163,191 L161,189 L160,189 L158,187 L157,187 L155,185 L154,185 L152,183 L151,183 L148,180 L142,180 Z M268,177 L266,179 L266,181 L267,182 L267,183 L268,184 L272,184 L274,182 L274,179 L273,178 L273,177 Z M371,176 L367,176 L365,178 L365,180 L364,181 L364,183 L363,184 L363,187 L362,188 L362,191 L361,192 L361,194 L360,195 L360,198 L359,199 L359,202 L358,203 L358,207 L359,208 L364,208 L366,206 L366,204 L367,203 L367,201 L368,200 L368,198 L369,197 L369,194 L370,193 L370,190 L371,189 L371,187 L372,186 L372,183 L373,182 L373,179 Z M343,172 L341,174 L341,177 L342,178 L342,179 L348,179 L348,177 L349,176 L348,173 L347,172 Z M293,167 L292,168 L291,168 L291,169 L290,170 L290,173 L291,174 L291,177 L292,178 L292,180 L293,181 L293,184 L294,185 L294,188 L295,189 L295,192 L296,193 L296,195 L297,196 L297,199 L298,200 L298,203 L299,204 L299,206 L300,207 L300,208 L301,208 L302,209 L303,208 L305,208 L307,206 L307,201 L306,200 L306,198 L305,197 L305,194 L304,193 L304,190 L303,189 L303,187 L302,186 L302,183 L301,182 L301,179 L300,178 L300,176 L299,175 L299,172 L298,171 L298,169 L295,167 Z M229,168 L228,169 L228,172 L229,173 L229,174 L230,175 L234,175 L236,173 L236,170 L235,169 L235,168 L234,168 L233,167 L231,167 L230,168 Z M318,163 L316,165 L316,176 L317,177 L317,189 L318,190 L318,200 L319,201 L319,207 L320,208 L325,208 L327,206 L327,199 L326,198 L326,185 L325,184 L325,174 L324,173 L324,166 L322,163 Z M219,153 L219,154 L218,155 L218,158 L219,159 L219,160 L224,160 L226,157 L226,155 L225,154 L225,153 Z M409,152 L405,152 L403,154 L403,155 L402,156 L402,157 L399,162 L399,164 L398,165 L398,166 L397,167 L397,168 L396,169 L396,170 L395,171 L395,172 L392,177 L392,179 L391,180 L391,181 L393,184 L398,184 L399,183 L399,181 L400,180 L400,179 L401,178 L401,177 L402,176 L402,175 L403,174 L403,173 L404,172 L404,171 L407,166 L407,164 L409,162 L409,161 L410,160 L410,158 L411,157 L411,154 Z M256,152 L255,153 L255,159 L256,160 L256,161 L257,162 L257,163 L258,164 L259,167 L260,168 L263,168 L264,167 L265,167 L266,166 L266,162 L264,159 L264,157 L263,156 L262,153 L261,152 Z M470,150 L469,151 L467,151 L466,152 L465,152 L463,154 L462,154 L459,157 L459,158 L457,160 L457,161 L455,164 L455,166 L454,167 L454,176 L455,177 L455,179 L456,180 L457,183 L459,185 L459,186 L462,189 L463,189 L465,191 L466,191 L467,192 L469,192 L470,193 L482,193 L483,192 L485,192 L486,191 L487,191 L490,188 L491,188 L492,187 L492,186 L495,183 L495,182 L497,179 L497,176 L498,175 L498,167 L497,166 L497,164 L496,163 L496,162 L495,161 L494,158 L490,154 L489,154 L487,152 L486,152 L485,151 L483,151 L482,150 Z M473,156 L479,156 L480,157 L482,157 L484,159 L485,159 L489,163 L489,164 L491,167 L491,176 L490,177 L489,180 L485,184 L484,184 L482,186 L480,186 L479,187 L473,187 L472,186 L470,186 L469,185 L468,185 L463,180 L463,179 L461,176 L461,167 L462,166 L463,163 L468,158 L469,158 L470,157 L472,157 Z M473,168 L473,169 L472,170 L472,173 L474,175 L478,175 L480,172 L479,169 L478,168 Z M378,150 L374,150 L372,152 L372,154 L371,155 L371,158 L370,159 L370,165 L371,166 L376,166 L378,163 L378,161 L379,160 L379,157 L380,156 L380,152 Z M181,151 L180,152 L177,153 L171,159 L171,160 L169,163 L169,165 L168,166 L168,177 L169,178 L169,180 L170,181 L171,184 L177,190 L178,190 L181,192 L183,192 L184,193 L195,193 L196,192 L199,192 L201,190 L202,190 L208,184 L208,183 L210,180 L210,178 L211,177 L211,166 L210,165 L210,162 L208,160 L208,159 L202,153 L201,153 L198,151 L196,151 L195,150 L184,150 L183,151 Z M187,156 L192,156 L193,157 L195,157 L196,158 L199,159 L200,160 L200,161 L203,164 L203,165 L204,166 L204,168 L205,169 L205,175 L204,176 L203,179 L197,185 L196,185 L193,187 L187,187 L186,186 L183,186 L176,179 L176,178 L174,175 L174,169 L175,168 L175,166 L176,165 L176,164 L182,158 L183,158 L184,157 L186,157 Z M187,168 L186,169 L186,174 L187,175 L192,175 L193,174 L193,169 L192,168 Z M451,145 L447,145 L444,148 L444,149 L442,151 L442,152 L440,154 L440,155 L437,158 L437,159 L434,162 L434,163 L432,165 L432,166 L429,169 L429,170 L427,172 L427,173 L425,175 L425,176 L424,177 L424,179 L426,182 L430,182 L433,179 L433,178 L435,176 L435,175 L439,171 L439,170 L441,168 L441,167 L443,165 L443,164 L446,161 L446,160 L448,158 L448,157 L450,155 L450,154 L452,152 L452,151 L453,150 L453,148 Z M346,145 L344,147 L344,151 L345,152 L348,153 L351,151 L351,147 L349,145 Z M316,136 L314,138 L314,142 L313,143 L314,144 L314,150 L315,151 L315,152 L316,152 L317,153 L319,153 L320,152 L321,152 L321,151 L322,150 L322,140 L321,139 L321,137 L320,137 L319,136 Z M384,124 L381,124 L379,126 L379,128 L378,129 L378,131 L377,132 L377,139 L378,140 L383,140 L385,137 L385,134 L386,133 L386,130 L387,129 L387,127 L386,126 L386,125 L385,125 Z M462,123 L460,126 L461,129 L462,130 L467,130 L467,129 L468,128 L468,125 L467,124 L467,123 Z M199,123 L198,124 L198,129 L199,130 L204,130 L204,129 L205,128 L205,125 L203,123 Z M240,120 L240,122 L239,123 L239,124 L240,125 L240,127 L241,128 L241,129 L243,131 L243,133 L245,135 L249,135 L251,133 L251,129 L250,128 L250,127 L249,126 L249,125 L248,124 L247,121 L246,120 Z M425,120 L422,119 L421,120 L420,120 L418,122 L418,123 L415,128 L415,134 L416,135 L420,135 L421,134 L422,134 L422,133 L423,132 L423,130 L425,128 L425,127 L426,126 L426,121 Z M314,118 L312,121 L312,124 L315,126 L317,126 L318,125 L319,125 L319,124 L320,123 L320,121 L319,120 L319,119 L318,118 Z M279,115 L278,116 L277,116 L277,117 L276,118 L276,121 L277,122 L277,124 L278,125 L278,128 L279,129 L279,132 L280,133 L280,135 L281,136 L281,139 L282,140 L282,143 L283,144 L283,146 L284,147 L284,148 L285,148 L286,149 L289,149 L291,147 L291,141 L290,140 L290,137 L289,136 L289,134 L288,133 L288,130 L287,129 L287,127 L286,126 L286,123 L285,122 L285,120 L284,119 L284,117 L281,115 Z M428,103 L426,105 L426,109 L427,110 L429,110 L430,111 L431,110 L433,110 L433,108 L434,107 L433,104 L432,103 Z M234,103 L232,105 L232,109 L233,110 L236,111 L239,109 L239,104 L238,104 L237,103 Z M353,100 L350,100 L349,101 L348,101 L348,102 L347,103 L347,110 L346,111 L346,120 L345,121 L345,133 L348,135 L351,134 L353,131 L353,125 L354,124 L354,115 L355,114 L355,102 Z M393,89 L391,89 L388,91 L388,94 L387,95 L387,97 L386,98 L386,104 L389,106 L390,106 L391,105 L393,105 L393,104 L394,103 L394,101 L395,100 L395,96 L396,95 L396,92 L395,91 L395,90 L394,90 Z M270,90 L270,95 L272,97 L275,97 L277,95 L277,90 L276,90 L275,89 L272,89 L271,90 Z M350,83 L350,84 L349,85 L349,88 L351,90 L355,90 L357,87 L356,84 L353,82 Z M312,82 L309,84 L309,86 L308,87 L309,88 L309,95 L310,96 L310,97 L312,99 L315,99 L317,97 L317,86 L315,83 Z"/><image x="237" y="219" width="192" height="192" href="data:image/jpeg;base64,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"/><circle cx="478.3" cy="460.6" r="45.3" fill="#cd9933"/><path fill="#fdfdfb" fill-rule="evenodd" d="M487,429 L481,428 L477,430 L475,435 L475,444 L474,445 L474,447 L471,450 L467,452 L456,452 L452,455 L452,481 L454,484 L456,485 L490,485 L491,484 L494,484 L500,480 L501,477 L503,475 L503,473 L504,472 L504,467 L505,466 L505,456 L504,455 L504,452 L502,449 L497,447 L494,447 L492,445 L492,437 L490,432 Z M484,433 L487,437 L488,448 L490,450 L497,452 L500,454 L500,468 L499,469 L498,474 L491,480 L458,480 L457,479 L457,458 L458,457 L466,457 L474,454 L479,448 L480,435 L482,433 Z M492,458 L478,467 L475,465 L472,465 L472,466 L477,471 L480,471 L481,469 L483,468 L484,466 L492,459 Z"/></svg></div>
+    <p class="how b-zh"><b>微信扫一扫</b>；手机上可长按图片识别</p>
+    <p class="how b-en"><b>WeChat scan</b>; on mobile, long-press the image to recognize it</p>
+    <p class="how b-fr"><b>Scanner avec WeChat</b> ; sur mobile, appuyez longuement sur l'image pour la reconnaître</p>
+    <p class="note b-zh">金额以赞赏码设置为准，感谢你的支持。</p>
+    <p class="note b-en">The amount follows the reward code settings; thank you for your support.</p>
+    <p class="note b-fr">Le montant dépend des paramètres du code ; merci de votre soutien.</p>
+  </section>
+</div>
+
+<script>
+/* ================= 语言模式 ================= */
+function setMode(mode){
+  document.body.className = 'mode-' + mode;
+  document.querySelectorAll('.toolbar .btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+mode).classList.add('active');
+}
+
+/* ================= 游戏一：分支抉择 ================= */
+let g1Lang = 'zh-en';
+const G1 = {
+  start:{
+    zh:"你带领一个小团队（一个项目、一门生意或一项事业）接连受挫：资源紧张，外部环境不利，身边开始有人动摇，主张散伙各自找出路。第一步，你决定怎么做？",
+    en:"You lead a small team — a project, a business, an undertaking — through repeated setbacks: resources are tight, the environment is unfavorable, and some around you waver, arguing to split up and go separate ways. What do you do first?",
+    options:[
+      {zh:"先复盘外部环境与内部矛盾，找出一块我们能站稳、能积累成果的小阵地。", en:"First review the external environment and internal contradictions, and find a small foothold where we can stand firm and accumulate results.", next:"base"},
+      {zh:"士气已经撑不住了，先解散队伍，各自找出路，等以后有机会再聚拢。", en:"Morale can't hold; disband the team now, let everyone seek their own way, and regroup if an opportunity appears later.", next:"end_disperse"}
+    ]
+  },
+  base:{
+    zh:"你选定了一块小阵地，开始深耕。但手头资源只够维持短期，继续投入就需要明确：是巩固阵地稳步扩大，还是孤注一掷求速胜？",
+    en:"You choose a small foothold and dig in. But current resources cover only the short term; before committing further, you must decide: consolidate and expand steadily, or go all-in for a quick win?",
+    options:[
+      {zh:"巩固现有阵地，把成果、口碑和信用做扎实，再一步一步向外扩大。", en:"Consolidate the current foothold, make results, reputation and credibility solid, then expand outward step by step.", next:"end_base"},
+      {zh:"机会窗口很短，押上全部资源打一场速决战，赌一把大的。", en:"The window is short; stake all resources on a quick decisive bet, gamble for a big payoff.", next:"end_rush"}
+    ]
+  },
+  end_base:{
+    zh:"【结局：守住星火】\n你在小阵地上站稳了脚跟，成果与口碑逐步积累，队伍在风浪中保持了组织和信心。局势好转时，你的阵地成了向外扩展的支点。\n\n【启示】逆境中的关键不是立刻做大，而是先守住可复用的根据地：分析矛盾、立足能力圈、稳步积累，让小火苗有燃料、有空间。",
+    en:"【Ending: Keeping the Spark】\nYou held the foothold; results and reputation accumulated step by step, and the team kept its organization and morale through the storm. When conditions improved, this foothold became a base for expansion.\n\n【Insight】In adversity the key is not to grow big at once, but to keep a reusable base: analyze contradictions, stay within your competence, accumulate steadily, and give the small flame fuel and room."
+  },
+  end_disperse:{
+    zh:"【结局：散作流寇】\n队伍解散后，大家各自为战，力量分散，原本可以共享的资源和经验随之人走茶凉。日后遇到机会，重新聚拢时已经没有共同的阵地与信任。\n\n【启示】放弃阵地、流动找出路，短期减轻了压力，却失去了积累的载体。悲观情绪若变成行动选择，脆弱的团队会在最需要组织的时候解体。",
+    en:"【Ending: Scattered Like Roaming Bands】\nAfter disbanding, everyone fought alone; forces dispersed, and shared resources and experience faded with the people leaving. When an opportunity later appeared, regrouping lacked a common foothold and trust.\n\n【Insight】Abandoning footholds to roam eases pressure in the short term but loses the carrier of accumulation. When pessimism turns into a choice to act, a fragile team dissolves precisely when organization matters most."
+  },
+  end_rush:{
+    zh:"【结局：盲目冒进】\n你押上全部资源求速胜，短期声势不小，但阵地尚未巩固、后备力量不足。一旦外部环境逆转，团队没有回旋余地，先前的积累也被消耗殆尽。\n\n【启示】信念不能代替节奏。只凭乐观情绪孤注一掷，和流寇式放弃是两个极端：都忽视了根据地建设与实力积累，风浪一来便难以持续。",
+    en:"【Ending: Reckless Adventurism】\nYou staked everything on a quick win; the short-term momentum looked strong, but the foothold was unconsolidated and reserves thin. When the environment reversed, the team had no room to maneuver, and prior accumulation was exhausted.\n\n【Insight】Conviction cannot replace pace. All-in optimism and roaming dispersal are two extremes: both neglect base-building and accumulation, leaving little resilience when the storm comes."
+  }
+};
+function setGame1Lang(lang,ev){
+  g1Lang = lang;
+  document.querySelectorAll('#game1 .game-lang-btn').forEach(b=>b.classList.remove('active'));
+  if(ev) ev.target.classList.add('active'); else document.querySelector(`#game1 .game-lang-btn[onclick*="'${lang}'"]`).classList.add('active');
+  renderG1('start');
+  document.getElementById('g1-restart').style.display='none';
+}
+function startGame1(){ renderG1('start'); document.getElementById('g1-restart').style.display='none'; }
+function renderG1(id){
+  const n = G1[id], t = document.getElementById('g1-text'), o = document.getElementById('g1-options');
+  let html = `<div>${n.zh}</div>`;
+  if(g1Lang==='zh-en') html += `<div class="en-text">${n.en}</div>`;
+  t.innerHTML = html;
+  o.innerHTML = '';
+  if(n.options){
+    n.options.forEach(opt=>{
+      const b=document.createElement('button'); b.className='game-opt-btn';
+      let bh=`<div>${opt.zh}</div>`;
+      if(g1Lang==='zh-en') bh+=`<div class="opt-en">${opt.en}</div>`;
+      b.innerHTML=bh; b.onclick=()=>renderG1(opt.next); o.appendChild(b);
+    });
+    document.getElementById('g1-restart').style.display='none';
+  } else {
+    document.getElementById('g1-restart').style.display='block';
+  }
+}
+
+/* ================= 游戏二：远见 × 乐观 ================= */
+let g2Lang='zh-en', g2Idx=0, g2Score=0;
+const G2 = [
+  {
+    zh:"项目接连受挫，资源紧张，身边有人主张散伙、各自找出路。这时你怎么判断和行动？",
+    en:"The project hits repeated setbacks, resources are tight, and some around you want to split up and go separate ways. How do you judge and act?",
+    ans:2,
+    opts:[
+      {zh:"只看眼前损失，断定这事做不成，准备放弃。", en:"Look only at current losses, conclude it cannot work, and prepare to quit.",
+       noteZh:"缺远见也缺乐观：既没有分析处境结构，也先丢掉了信心。", noteEn:"Neither foresight nor optimism: no structural reading, and confidence given up first."},
+      {zh:"不管外部环境，靠口号打气，借钱追加投入赌一把。", en:"Ignore the environment, cheerlead with slogans, borrow and bet everything on one roll.",
+       noteZh:"有乐观无远见：只靠情绪打气，缺少分析与扎实积累。", noteEn:"Optimism without foresight: emotion and slogans instead of analysis and solid accumulation."},
+      {zh:"先拆解外部约束和自身能力，守住能站稳的小阵地，同时保持长期信心稳步推进。", en:"First break down external constraints and your own capacity, hold a firm small foothold, and push forward steadily with long-term confidence.",
+       noteZh:"远见 + 乐观：既看清矛盾结构，又守住信念动力，二者结合。", noteEn:"Foresight + optimism: reading the contradictions clearly while keeping the motivation to act."}
+    ]
+  },
+  {
+    zh:"行业环境恶化，政策与竞争都在变化，下一步怎么走？",
+    en:"The industry turns sour; policy and competition are both shifting. What next?",
+    ans:0,
+    opts:[
+      {zh:"仔细分析各方矛盾和趋势走向，同时相信自己积累的能力能找到新空间。", en:"Analyze the contradictions and trends carefully, while believing your accumulated skills can find new room to grow.",
+       noteZh:"远见 + 乐观：看清趋势走向，也相信自身积累的价值。", noteEn:"Foresight + optimism: reading trends clearly while trusting the value of your accumulated strengths."},
+      {zh:"环境这么差，再努力也没用，先躺平等风口。", en:"The environment is too bad to matter; just lie low and wait for a tailwind.",
+       noteZh:"有判断但缺乐观，滑向了消极退缩。", noteEn:"Some reading but little optimism, slipping into passive retreat."},
+      {zh:"行情马上就会反转，盲目扩张抢规模。", en:"The market will bounce right back; expand blindly to grab scale.",
+       noteZh:"有乐观无远见，节奏估计脱离实际。", noteEn:"Optimism without foresight: a timing estimate detached from reality."}
+    ]
+  },
+  {
+    zh:"队伍里出现“这条路到底走不走得通”的悲观议论，你怎么回应？",
+    en:"Pessimistic talk spreads in the team: “can this road actually work?” How do you respond?",
+    ans:1,
+    opts:[
+      {zh:"只用空话喊口号，不做根据地和能力建设。", en:"Reply with empty slogans only, doing no foothold or capability-building.",
+       noteZh:"有乐观无远见，忽视了艰苦积累的根本。", noteEn:"Optimism without foresight, neglecting the root of hard accumulation."},
+      {zh:"正视疑虑，把形势的实质分析讲清楚，再一起定下可落地的小目标。", en:"Face the doubts, explain the substance of the situation clearly, then set practical small goals together.",
+       noteZh:"远见 + 乐观：用分析化解疑虑，用共同目标稳住士气。", noteEn:"Foresight + optimism: analysis resolves doubts, shared goals steady morale."},
+      {zh:"先把提意见的人压下去，士气自然就高了。", en:"Suppress anyone who raises doubts; morale will naturally go up.",
+       noteZh:"既无分析也无共识，只是表面压服。", noteEn:"Neither analysis nor consensus: mere surface suppression."}
+    ]
+  },
+  {
+    zh:"原定计划的时间表被现实打乱，你如何调整？",
+    en:"The planned timetable has been upset by reality. How do you adjust?",
+    ans:1,
+    opts:[
+      {zh:"信念不能改，原定节奏一步不让，硬推到底。", en:"The conviction stays unchanged; the original pace cannot budge — push through at all costs.",
+       noteZh:"有信念但无弹性，忽视了节奏需要在实践中校准。", noteEn:"Conviction without flexibility, ignoring that pace must be calibrated in practice."},
+      {zh:"承认短期节奏估计偏快，保留长期方向，在实践中调整时间表。", en:"Admit the short-term timing was too fast, keep the long-term direction, and adjust the timetable in practice.",
+       noteZh:"远见 + 乐观：方向守得住，节奏留弹性，两者兼顾。", noteEn:"Foresight + optimism: holding the direction while keeping the timetable flexible."},
+      {zh:"既然计划赶不上变化，干脆不再做任何规划。", en:"Since plans cannot keep up with change, stop planning altogether.",
+       noteZh:"缺远见也缺坚持，随波逐流。", noteEn:"Neither foresight nor perseverance: drifting with the current."}
+    ]
+  },
+  {
+    zh:"手头资源只够维持短期，下一步怎么安排力量？",
+    en:"Current resources cover only the short term. How do you deploy your strength?",
+    ans:2,
+    opts:[
+      {zh:"孤注一掷求速胜，赢一把就翻身。", en:"Bet everything on a quick decisive win; one big gamble turns things around.",
+       noteZh:"有乐观无远见，脱离实力冒进。", noteEn:"Optimism without foresight: adventurism beyond actual strength."},
+      {zh:"不再投入，解散队伍各找出路。", en:"Stop investing; disband the team and let everyone seek their own way out.",
+       noteZh:"缺远见也缺乐观，主动放弃了阵地。", noteEn:"Neither foresight nor optimism: giving up the foothold yourself."},
+      {zh:"守住核心阵地积累可复用成果，同时观察矛盾转化的机会窗口。", en:"Hold the core foothold, accumulate reusable results, and watch for the window when contradictions shift.",
+       noteZh:"远见 + 乐观：守得住积累，也看得见机会。", noteEn:"Foresight + optimism: keeping accumulation while spotting the opportunity."}
+    ]
+  },
+  {
+    zh:"面对比自己强得多的对手或环境，怎么估量自己的位置？",
+    en:"Facing an opponent or environment far stronger than you, how do you assess your position?",
+    ans:0,
+    opts:[
+      {zh:"承认对方优势和自身薄弱处，不在劣势处硬拼，同时相信长期积累能改变力量对比。", en:"Acknowledge the opponent's edge and your own weak spots, avoid fighting where you are weak, while believing long-term accumulation can shift the balance.",
+       noteZh:"远见 + 乐观：正视差距，也相信积累可以转化。", noteEn:"Foresight + optimism: facing the gap honestly while believing accumulation can convert it."},
+      {zh:"对手太强，我们毫无机会，退出算了。", en:"The opponent is too strong; we have no chance, so quit.",
+       noteZh:"有判断但缺乐观，轻易认输。", noteEn:"Some reading but little optimism: giving up too easily."},
+      {zh:"只要士气高昂，实力差距可以忽略不计。", en:"As long as morale is high, the gap in strength can be ignored.",
+       noteZh:"有乐观无远见，无视客观差距。", noteEn:"Optimism without foresight: disregarding the objective gap."}
+    ]
+  }
+];
+function setGame2Lang(lang,ev){
+  g2Lang=lang;
+  document.querySelectorAll('#game2 .game-lang-btn').forEach(b=>b.classList.remove('active'));
+  if(ev) ev.target.classList.add('active'); else document.querySelector(`#game2 .game-lang-btn[onclick*="'${lang}'"]`).classList.add('active');
+  startGame2();
+}
+function startGame2(){ g2Idx=0; g2Score=0; renderG2(); document.getElementById('g2-restart').style.display='none'; }
+function renderG2(){
+  const box=document.getElementById('g2-body'), prog=document.getElementById('g2-progress');
+  if(g2Idx>=G2.length){
+    prog.textContent='';
+    let tierZh, tierEn;
+    if(g2Score>=5){
+      tierZh="远见与乐观兼备：你既看得清矛盾结构，又守得住信念动力——这正是“星星之火”能发展成燎原之势的条件。";
+      tierEn="Foresight and optimism in balance: you read the contradictions clearly and keep the motivation to act — the very condition for a spark to become a prairie fire.";
+    } else if(g2Score>=3){
+      tierZh="偏向一端：有的选择只分析不行动，或只打气不分析。远见是底子，乐观是动力，记得把另一面补上。";
+      tierEn="Leaning to one side: some choices analyze without acting, or cheerlead without analysis. Foresight is the base, optimism the fuel — bring in the missing side.";
+    } else {
+      tierZh="容易在退缩与冒进之间摇摆：先辨矛盾、站稳阵地，再守住长期信心，两者都不能少。";
+      tierEn="Prone to swing between retreat and rashness: read the contradictions first, hold the foothold, then keep long-term confidence; neither side can be skipped.";
+    }
+    box.innerHTML=`<div class="quiz-card"><div class="quiz-q">${g2Lang==='zh'?'测验结束':'Quiz finished'} — <span class="quiz-score">${g2Score} / ${G2.length}</span></div>
+      <div class="quiz-feedback ok" style="display:block">${g2Lang==='zh'?tierZh:tierEn}</div></div>`;
+    document.getElementById('g2-restart').style.display='block';
+    return;
+  }
+  const q=G2[g2Idx];
+  prog.textContent=(g2Lang==='zh'?'第':'Round ')+(g2Idx+1)+' / '+G2.length;
+  const letters=['A','B','C'];
+  let optsHtml='';
+  q.opts.forEach((o,i)=>{
+    let bh=`<div><b>${letters[i]}.</b> ${o.zh}</div>`;
+    if(g2Lang==='zh-en') bh+=`<div class="opt-en">${o.en}</div>`;
+    optsHtml+=`<button class="game-opt-btn" onclick="answerG2(${i})">${bh}</button>`;
+  });
+  box.innerHTML=`<div class="quiz-card">
+    <div class="quiz-q"><div>${q.zh}</div>${g2Lang==='zh-en'?`<div class="en-q">${q.en}</div>`:''}</div>
+    <div class="game-options">${optsHtml}</div>
+    <div class="quiz-feedback" id="g2-fb"></div>
+  </div>`;
+}
+function answerG2(i){
+  const q=G2[g2Idx], fb=document.getElementById('g2-fb'), ok=i===q.ans;
+  if(ok) g2Score++;
+  fb.className='quiz-feedback '+(ok?'ok':'no');
+  fb.style.display='block';
+  const o=q.opts[i];
+  let head=ok?'✅ '+(g2Lang==='zh'?'二者兼备 / Both sides':'') : '❌ '+(g2Lang==='zh'?'再想想 / Not quite':'');
+  fb.innerHTML=head+(g2Lang==='zh'?o.noteZh:o.noteEn);
+  setTimeout(()=>{ g2Idx++; renderG2(); }, 1700);
+}
+
+/* 初始化 */
+renderG1('start');
+renderG2();
+</script>
+</body>
+</html>
